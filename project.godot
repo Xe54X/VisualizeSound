@@ -1,0 +1,51 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Visualize"
+run/main_scene="uid://x6oojn2twnp7"
+config/features=PackedStringArray("4.8", "Forward Plus")
+config/icon="res://sprites/Icons/icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://bjcg8ecalm8jk"
+
+[file_customization]
+
+folder_colors={
+"res://audio/": "teal",
+"res://fonts/": "blue",
+"res://localization/": "blue",
+"res://scenes/": "yellow",
+"res://scripts/": "purple",
+"res://sprites/": "green",
+"res://theme/": "green",
+"res://windows/": "yellow"
+}
+
+[gui]
+
+common/auto_focus_strategy=1
+
+[input_devices]
+
+joypads/ignore_joypad_on_unfocused_application=true
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+rendering_device/driver.windows="d3d12"
+lights_and_shadows/multi_bounce_occlusion/enabled=true

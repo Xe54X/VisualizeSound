@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://x6oojn2twnp7"]
+
+[ext_resource type="Script" uid="uid://txhe36t81na3" path="res://scripts/AudioSelect.gd" id="1_pblsn"]
+[ext_resource type="Script" uid="uid://cqssgho5b3ueg" path="res://scripts/AudioPlayer.gd" id="2_ma0s2"]
+[ext_resource type="Script" uid="uid://cih5kmijpxcuo" path="res://scripts/Visualizer/ColumnSpectrogram.gd" id="3_3npl6"]
+
+[node name="Visualizer" type="Control" unique_id=1232381659]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=65113391]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Settings" type="Panel" parent="HBoxContainer" unique_id=1087721527]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/Settings" unique_id=1703807962]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Settings/ScrollContainer" unique_id=482030106]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="AudioSelect" type="VBoxContainer" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer" unique_id=573519165]
+layout_mode = 2
+alignment = 1
+script = ExtResource("1_pblsn")
+
+[node name="Label" type="Label" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/AudioSelect" unique_id=163477774]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Select" type="Button" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/AudioSelect" unique_id=640100106]
+custom_minimum_size = Vector2(100, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Выбрать"
+
+[node name="Visualizer" type="Panel" parent="HBoxContainer" unique_id=272057172]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Visualizer" unique_id=2049313265]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Visualizer/VBoxContainer" unique_id=393903777]
+layout_mode = 2
+size_flags_vertical = 3
+color = Color(1, 1, 1, 0.25882354)
+script = ExtResource("3_3npl6")
+
+[node name="AudioPlayer" type="HBoxContainer" parent="HBoxContainer/Visualizer/VBoxContainer" unique_id=653822660]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+script = ExtResource("2_ma0s2")
+
+[node name="Buttons" type="HBoxContainer" parent="HBoxContainer/Visualizer/VBoxContainer/AudioPlayer" unique_id=1637680390]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Play" type="Button" parent="HBoxContainer/Visualizer/VBoxContainer/AudioPlayer/Buttons" unique_id=440870423]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+focus_mode = 0
+text = "▶️"
+icon_alignment = 1
+
+[node name="Pause" type="Button" parent="HBoxContainer/Visualizer/VBoxContainer/AudioPlayer/Buttons" unique_id=1978423621]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+focus_mode = 0
+text = "⏸️
+"
+icon_alignment = 1
+
+[node name="Stop" type="Button" parent="HBoxContainer/Visualizer/VBoxContainer/AudioPlayer/Buttons" unique_id=514130831]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+focus_mode = 0
+text = "⏹️"
+icon_alignment = 1
+
+[node name="Track" type="HBoxContainer" parent="HBoxContainer/Visualizer/VBoxContainer/AudioPlayer" unique_id=1280143800]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="AudioTime" type="Label" parent="HBoxContainer/Visualizer/VBoxContainer/AudioPlayer/Track" unique_id=2101470395]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Track" type="HSlider" parent="HBoxContainer/Visualizer/VBoxContainer/AudioPlayer/Track" unique_id=202620923]
+custom_minimum_size = Vector2(500, 32)
+layout_mode = 2
+size_flags_vertical = 1
+focus_mode = 0
+ticks_position = 3
+
+[node name="AudioLength" type="Label" parent="HBoxContainer/Visualizer/VBoxContainer/AudioPlayer/Track" unique_id=1075476608]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Other" type="Node" parent="." unique_id=803924923]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Other" unique_id=377325864]
