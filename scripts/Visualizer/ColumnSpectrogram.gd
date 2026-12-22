@@ -1,19 +1,25 @@
 extends ColorRect
 
-var spectrum: AudioEffectSpectrumAnalyzerInstance
-
+#=============================================================================#
 const BUS_NAME := "Audio"
 
+#=============================================================================#
 enum Mode { LINE, CIRCLE }
+
+#=============================================================================#
+var spectrum: AudioEffectSpectrumAnalyzerInstance
 var mode: Mode = Mode.LINE
 
+#=============================================================================#
 func _ready() -> void:
 	call_deferred("_init_spectrum")
 
+#=============================================================================#
 func _init_spectrum() -> void:
 	_connect_player_to_bus()
 	_setup_spectrum()
 
+#=============================================================================#
 func _connect_player_to_bus() -> void:
 	var players := get_tree().get_nodes_in_group("audio_player")
 	if players.is_empty():
@@ -24,6 +30,7 @@ func _connect_player_to_bus() -> void:
 		if p is AudioStreamPlayer:
 			p.bus = BUS_NAME
 
+#=============================================================================#
 func _setup_spectrum() -> void:
 	var bus_idx: int = AudioServer.get_bus_index(BUS_NAME)
 	if bus_idx == -1:
@@ -38,13 +45,16 @@ func _setup_spectrum() -> void:
 		return
 	spectrum = AudioServer.get_bus_effect_instance(bus_idx, effect_idx)
 
+#=============================================================================#
 func set_mode(new_mode: Mode) -> void:
 	mode = new_mode
 	queue_redraw()
 
+#=============================================================================#
 func _process(_delta: float) -> void:
 	queue_redraw()
 
+#=============================================================================#
 func _draw() -> void:
 	if not spectrum:
 		return
@@ -53,3 +63,5 @@ func _draw() -> void:
 			VisualizerDraw.draw_line_mode(self, spectrum, size)
 		Mode.CIRCLE:
 			VisualizerDraw.draw_circle_mode(self, spectrum, size)
+
+#=============================================================================#

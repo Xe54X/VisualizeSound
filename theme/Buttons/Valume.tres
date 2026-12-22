@@ -1,0 +1,51 @@
+[gd_resource type="Theme" format=3 uid="uid://bnw58a1foky1n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_js7h6"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wgfb"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2pr6q"]
+bg_color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3m3l"]
+bg_color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbg6p"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+
+[resource]
+Button/styles/focus = SubResource("StyleBoxFlat_js7h6")
+Button/styles/hover = SubResource("StyleBoxFlat_2wgfb")
+Button/styles/normal = SubResource("StyleBoxFlat_2pr6q")
+Button/styles/pressed = SubResource("StyleBoxFlat_2pr6q")
+Panel/styles/panel = SubResource("StyleBoxFlat_k3m3l")
+VSlider/constants/center_grabber = 1
+VSlider/styles/slider = SubResource("StyleBoxFlat_vbg6p")
