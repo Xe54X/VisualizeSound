@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://cpkowiegsfox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukr6a"]
+bg_color = Color(0.13682574, 0.13682574, 0.13682568, 1)
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxFlat_ukr6a")

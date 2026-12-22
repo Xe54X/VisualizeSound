@@ -2,10 +2,10 @@ extends ColorRect
 
 var spectrum: AudioEffectSpectrumAnalyzerInstance
 
-const BARS := 32
-const FREQ_MIN := 20.0
-const FREQ_MAX := 20000.0
 const BUS_NAME := "Audio"
+
+enum Mode { LINE, CIRCLE }
+var mode: Mode = Mode.LINE
 
 func _ready() -> void:
 	call_deferred("_init_spectrum")
@@ -17,10 +17,8 @@ func _init_spectrum() -> void:
 func _connect_player_to_bus() -> void:
 	var players := get_tree().get_nodes_in_group("audio_player")
 	if players.is_empty():
-		push_warning("AudioStreamPlayer не найден в группе 'audio_player'")
 		return
 	if AudioServer.get_bus_index(BUS_NAME) == -1:
-		push_error("Шина '%s' не найдена" % BUS_NAME)
 		return
 	for p in players:
 		if p is AudioStreamPlayer:
@@ -29,7 +27,6 @@ func _connect_player_to_bus() -> void:
 func _setup_spectrum() -> void:
 	var bus_idx: int = AudioServer.get_bus_index(BUS_NAME)
 	if bus_idx == -1:
-		push_error("Шина '%s' не найдена" % BUS_NAME)
 		return
 	var effect_idx: int = -1
 	for i in AudioServer.get_bus_effect_count(bus_idx):
@@ -38,9 +35,12 @@ func _setup_spectrum() -> void:
 			effect_idx = i
 			break
 	if effect_idx == -1:
-		push_error("На шине '%s' нет AudioEffectSpectrumAnalyzer" % BUS_NAME)
 		return
 	spectrum = AudioServer.get_bus_effect_instance(bus_idx, effect_idx)
+
+func set_mode(new_mode: Mode) -> void:
+	mode = new_mode
+	queue_redraw()
 
 func _process(_delta: float) -> void:
 	queue_redraw()
@@ -48,18 +48,8 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if not spectrum:
 		return
-	var w: float = size.x
-	var h: float = size.y
-	var viz_w: float = min(w, 800.0)
-	var viz_h: float = min(h, 300.0)
-	var origin_x: float = (w - viz_w) / 2.0
-	var origin_y: float = (h - viz_h) / 2.0
-	var bar_w: float = viz_w / BARS
-	for i in BARS:
-		var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i) / BARS)
-		var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i + 1) / BARS)
-		var mag: float = spectrum.get_magnitude_for_frequency_range(f0, f1).length()
-		var bar_h: float = clamp(mag * 100.0, 1.0, viz_h)
-		var x: float = origin_x + i * bar_w
-		var y: float = origin_y + viz_h - bar_h
-		draw_rect(Rect2(x, y, bar_w - 2.0, bar_h), Color.CYAN)
+	match mode:
+		Mode.LINE:
+			VisualizerDraw.draw_line_mode(self, spectrum, size)
+		Mode.CIRCLE:
+			VisualizerDraw.draw_circle_mode(self, spectrum, size)

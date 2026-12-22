@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://dthfyp6250unn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bfs3k"]
+bg_color = Color(0.27752772, 0.27752775, 0.27752757, 1)
+border_width_top = 2
+border_color = Color(0, 0, 0, 1)
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxFlat_bfs3k")

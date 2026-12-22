@@ -1,0 +1,18 @@
+[gd_resource type="Theme" format=3 uid="uid://bxn6nbbx3lhr0"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_7ua6m"]
+grow_begin = -10.0
+grow_end = -10.0
+thickness = 2
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_c275b"]
+grow_begin = -10.0
+grow_end = -10.0
+thickness = 2
+vertical = true
+
+[resource]
+HSeparator/constants/separation = 2
+HSeparator/styles/separator = SubResource("StyleBoxLine_7ua6m")
+VSeparator/constants/separation = 2
+VSeparator/styles/separator = SubResource("StyleBoxLine_c275b")
