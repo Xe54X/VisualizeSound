@@ -13,6 +13,7 @@
 [ext_resource type="Theme" uid="uid://cpkowiegsfox" path="res://theme/Panel/Visualizer.tres" id="5_t3tqm"]
 [ext_resource type="Script" uid="uid://dqg42srqjc8tg" path="res://scripts/Settings/VisualizerSelect.gd" id="6_b6uha"]
 [ext_resource type="Theme" uid="uid://dthfyp6250unn" path="res://theme/Panel/AudioPlayer.tres" id="7_b6uha"]
+[ext_resource type="Script" uid="uid://cwke16fgn4kcq" path="res://scripts/Settings/LineWidth.gd" id="10_s5x80"]
 [ext_resource type="Theme" uid="uid://bnw58a1foky1n" path="res://theme/Buttons/Valume.tres" id="11_mfg1m"]
 [ext_resource type="Script" uid="uid://bsp4xwgsw1ymy" path="res://scripts/Visualizer/WasapiCapture.gd" id="13_20oyh"]
 
@@ -267,6 +268,21 @@ text = "Круг"
 [node name="Line5" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=1119969553]
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
+
+[node name="LineWidth" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=630397779]
+layout_mode = 2
+script = ExtResource("10_s5x80")
+
+[node name="Label" type="Label" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/LineWidth" unique_id=937425118]
+layout_mode = 2
+text = "Ширина линий"
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/LineWidth" unique_id=1143848740]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+step = 5.0
 
 [node name="SectionLanguage" type="ScrollContainer" parent="HBoxContainer/Settings/VBoxContainer" unique_id=1901431557]
 visible = false
