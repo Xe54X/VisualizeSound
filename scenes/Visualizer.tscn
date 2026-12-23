@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://cjjn8infk2x77" path="res://scripts/Settings/CircleRadius.gd" id="10_hdpfn"]
 [ext_resource type="Script" uid="uid://cwke16fgn4kcq" path="res://scripts/Settings/LineWidth.gd" id="10_s5x80"]
 [ext_resource type="Theme" uid="uid://bnw58a1foky1n" path="res://theme/Buttons/Valume.tres" id="11_mfg1m"]
+[ext_resource type="Script" uid="uid://bleu3e4rkdor2" path="res://scripts/Settings/NumberOfLines.gd" id="12_nh1nr"]
 [ext_resource type="Script" uid="uid://bsp4xwgsw1ymy" path="res://scripts/Visualizer/WasapiCapture.gd" id="13_20oyh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbg6p"]
@@ -99,6 +100,12 @@ custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
 text = "Язык"
+
+[node name="Sample" type="Button" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=1076586796]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+focus_mode = 0
+text = "Шаблоны"
 
 [node name="CloseSettings" type="Button" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer" unique_id=1592949425]
 z_index = 1
@@ -303,9 +310,29 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 step = 5.0
-value = 20.0
+value = 10.0
 
 [node name="Line7" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=31996331]
+layout_mode = 2
+theme = ExtResource("2_t3tqm")
+
+[node name="NumberOfLines" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=381770321]
+layout_mode = 2
+script = ExtResource("12_nh1nr")
+
+[node name="Label" type="Label" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/NumberOfLines" unique_id=619238748]
+layout_mode = 2
+text = "Количество линий"
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/NumberOfLines" unique_id=832259208]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+step = 5.0
+value = 50.0
+
+[node name="Line8" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=1702997026]
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
@@ -323,7 +350,7 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_constants/outline_size = 5
-text = "Пока не работает"
+text = "!!ПОКА НЕ РАБОТАЕТ!!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -339,6 +366,24 @@ text = "Русский"
 [node name="English" type="Button" parent="HBoxContainer/Settings/VBoxContainer/SectionLanguage/VBoxContainer/GridContainer" unique_id=772888946]
 layout_mode = 2
 text = "Английский"
+
+[node name="SectionSample" type="ScrollContainer" parent="HBoxContainer/Settings/VBoxContainer" unique_id=164842331]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionSample" unique_id=488994429]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DELETE" type="Label" parent="HBoxContainer/Settings/VBoxContainer/SectionSample/VBoxContainer" unique_id=1848716491]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "!!ПОКА НИЧЕГО НЕТ!!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1318045178]
 layout_mode = 2

@@ -10,6 +10,11 @@ enum Mode { LINE, CIRCLE }
 var spectrum: AudioEffectSpectrumAnalyzerInstance
 var mode: Mode = Mode.LINE
 
+var number_of_lines: int = 32:
+	set(value):
+		number_of_lines = max(value, 1)
+		queue_redraw()
+
 var line_width: float = 3.0:
 	set(value):
 		line_width = max(value, 1.0)
@@ -71,8 +76,8 @@ func _draw() -> void:
 		return
 	match mode:
 		Mode.LINE:
-			VisualizerDraw.draw_line_mode(self, spectrum, size, line_width)
+			VisualizerDraw.draw_line_mode(self, spectrum, size, number_of_lines, line_width)
 		Mode.CIRCLE:
-			VisualizerDraw.draw_circle_mode(self, spectrum, size, line_width, circle_radius)
+			VisualizerDraw.draw_circle_mode(self, spectrum, size, number_of_lines, line_width, circle_radius)
 
 #=============================================================================#
