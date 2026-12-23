@@ -3,7 +3,7 @@ extends VBoxContainer
 #=============================================================================#
 @onready var x_coordinate: HSlider = $XCoordinate/HSlider
 @onready var y_coordinate: HSlider = $YCoordinate/HSlider
-@onready var visualizer: ColorRect = $"../../../../Visualizer/Visualizer/Visualizer"
+@onready var visualizer: ColorRect = $"../../../../../Visualizer/Visualizer/Visualizer"
 
 #=============================================================================#
 var _x_center: float

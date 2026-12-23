@@ -3,7 +3,7 @@ extends HBoxContainer
 #=============================================================================#
 @onready var button_line: Button = $Line
 @onready var button_circle: Button = $Circle
-@onready var visualizer: ColorRect = $"../../../../Visualizer/Visualizer/Visualizer"
+@onready var visualizer: ColorRect = $"../../../../../Visualizer/Visualizer/Visualizer"
 
 #=============================================================================#
 func _ready() -> void:

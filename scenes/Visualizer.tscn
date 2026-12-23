@@ -2,15 +2,23 @@
 
 [ext_resource type="Script" uid="uid://txhe36t81na3" path="res://scripts/AudioSelect.gd" id="1_pblsn"]
 [ext_resource type="Theme" uid="uid://cwjbqd2l4oqo4" path="res://theme/Panel/Settings.tres" id="1_yuru4"]
+[ext_resource type="Script" uid="uid://3eg5x0wan6x3" path="res://scripts/Settings/Settings.gd" id="2_2pr6q"]
 [ext_resource type="Script" uid="uid://y7paidlr6qlu" path="res://scripts/Settings/VisualizerCoordinates.gd" id="2_3npl6"]
 [ext_resource type="Script" uid="uid://cqssgho5b3ueg" path="res://scripts/AudioPlayer.gd" id="2_ma0s2"]
 [ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Line.tres" id="2_t3tqm"]
 [ext_resource type="Script" uid="uid://cih5kmijpxcuo" path="res://scripts/Visualizer/ColumnSpectrogram.gd" id="3_3npl6"]
 [ext_resource type="Script" uid="uid://c84i7o1rvxi1n" path="res://scripts/Settings/VisualizerSize.gd" id="3_rpqg3"]
+[ext_resource type="Script" uid="uid://b3n61y5051cgx" path="res://scripts/Settings/SelectingAudioCapture.gd" id="4_ifs0x"]
 [ext_resource type="Theme" uid="uid://cpkowiegsfox" path="res://theme/Panel/Visualizer.tres" id="5_t3tqm"]
 [ext_resource type="Script" uid="uid://dqg42srqjc8tg" path="res://scripts/Settings/VisualizerSelect.gd" id="6_b6uha"]
 [ext_resource type="Theme" uid="uid://dthfyp6250unn" path="res://theme/Panel/AudioPlayer.tres" id="7_b6uha"]
 [ext_resource type="Theme" uid="uid://bnw58a1foky1n" path="res://theme/Buttons/Valume.tres" id="11_mfg1m"]
+[ext_resource type="Script" uid="uid://bsp4xwgsw1ymy" path="res://scripts/Visualizer/WasapiCapture.gd" id="13_20oyh"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_20oyh"]
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
 
 [node name="Visualizer" type="Control" unique_id=1232381659]
 layout_mode = 3
@@ -30,87 +38,135 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="Settings" type="Panel" parent="HBoxContainer" unique_id=1087721527]
-z_index = 1
+z_index = 5
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 theme = ExtResource("1_yuru4")
+script = ExtResource("2_2pr6q")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/Settings" unique_id=1703807962]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Settings" unique_id=643927039]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Settings/ScrollContainer" unique_id=482030106]
+[node name="CloseSettings" type="Button" parent="HBoxContainer/Settings/VBoxContainer" unique_id=1592949425]
+z_index = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "❌"
+
+[node name="Line" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer" unique_id=1348651321]
+layout_mode = 2
+theme = ExtResource("2_t3tqm")
+theme_override_styles/separator = SubResource("StyleBoxLine_20oyh")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/Settings/VBoxContainer" unique_id=1703807962]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer" unique_id=482030106]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 5
 
-[node name="AudioSelect" type="VBoxContainer" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer" unique_id=573519165]
+[node name="SelectingAudioCapture" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1930129654]
+layout_mode = 2
+script = ExtResource("4_ifs0x")
+
+[node name="Label" type="Label" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/SelectingAudioCapture" unique_id=1416060596]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Выбор захвата звука"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/SelectingAudioCapture" unique_id=1905405863]
+layout_mode = 2
+alignment = 1
+
+[node name="Integral" type="Button" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/SelectingAudioCapture/HBoxContainer" unique_id=1723120516]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+text = "Встроенный"
+
+[node name="External" type="Button" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/SelectingAudioCapture/HBoxContainer" unique_id=10582303]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+text = "Внешний"
+
+[node name="AudioSelect" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=573519165]
 layout_mode = 2
 alignment = 1
 script = ExtResource("1_pblsn")
 
-[node name="Label" type="Label" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/AudioSelect" unique_id=163477774]
+[node name="Line" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/AudioSelect" unique_id=1513705519]
+layout_mode = 2
+theme = ExtResource("2_t3tqm")
+
+[node name="Label" type="Label" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/AudioSelect" unique_id=163477774]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-size_flags_horizontal = 4
+text = "Выбрать аудио"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Select" type="Button" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/AudioSelect" unique_id=640100106]
+[node name="Select" type="Button" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/AudioSelect" unique_id=640100106]
 custom_minimum_size = Vector2(100, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
 text = "Выбрать"
 
-[node name="Line" type="HSeparator" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer" unique_id=1513705519]
+[node name="Line2" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1077083575]
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
-[node name="VisualizerCoordinates" type="VBoxContainer" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer" unique_id=696280450]
+[node name="VisualizerCoordinates" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=696280450]
 layout_mode = 2
 script = ExtResource("2_3npl6")
 
-[node name="XCoordinate" type="VBoxContainer" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/VisualizerCoordinates" unique_id=534434357]
+[node name="XCoordinate" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/VisualizerCoordinates" unique_id=534434357]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Label" type="Label" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/VisualizerCoordinates/XCoordinate" unique_id=1064763942]
+[node name="Label" type="Label" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/VisualizerCoordinates/XCoordinate" unique_id=1064763942]
 layout_mode = 2
 size_flags_vertical = 1
 text = "X Координата"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/VisualizerCoordinates/XCoordinate" unique_id=1368287201]
-custom_minimum_size = Vector2(350, 0)
+[node name="HSlider" type="HSlider" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/VisualizerCoordinates/XCoordinate" unique_id=1368287201]
+custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 1
+size_flags_vertical = 3
 focus_mode = 0
 max_value = 2000.0
 step = 10.0
 ticks_position = 3
 
-[node name="YCoordinate" type="VBoxContainer" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/VisualizerCoordinates" unique_id=858435710]
+[node name="YCoordinate" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/VisualizerCoordinates" unique_id=858435710]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Label" type="Label" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/VisualizerCoordinates/YCoordinate" unique_id=1274425757]
+[node name="Label" type="Label" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/VisualizerCoordinates/YCoordinate" unique_id=1274425757]
 layout_mode = 2
 size_flags_vertical = 1
 text = "Y Координата"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/VisualizerCoordinates/YCoordinate" unique_id=217442620]
-custom_minimum_size = Vector2(350, 0)
+[node name="HSlider" type="HSlider" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/VisualizerCoordinates/YCoordinate" unique_id=217442620]
+custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -119,22 +175,22 @@ max_value = 2000.0
 step = 10.0
 ticks_position = 3
 
-[node name="Line2" type="HSeparator" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer" unique_id=1077083575]
+[node name="Line3" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1036434401]
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
-[node name="VisualizerSize" type="VBoxContainer" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer" unique_id=1336212212]
+[node name="VisualizerSize" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1336212212]
 layout_mode = 2
 script = ExtResource("3_rpqg3")
 
-[node name="Label" type="Label" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/VisualizerSize" unique_id=597274124]
+[node name="Label" type="Label" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/VisualizerSize" unique_id=597274124]
 layout_mode = 2
 size_flags_vertical = 1
 text = "Размер"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/VisualizerSize" unique_id=521739431]
-custom_minimum_size = Vector2(350, 0)
+[node name="HSlider" type="HSlider" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/VisualizerSize" unique_id=521739431]
+custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -143,26 +199,26 @@ max_value = 500.0
 step = 10.0
 ticks_position = 3
 
-[node name="Line3" type="HSeparator" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer" unique_id=1036434401]
+[node name="Line4" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1720413344]
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
-[node name="VisualizerSelect" type="HBoxContainer" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer" unique_id=413370560]
+[node name="VisualizerSelect" type="HBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=413370560]
 layout_mode = 2
 alignment = 1
 script = ExtResource("6_b6uha")
 
-[node name="Line" type="Button" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/VisualizerSelect" unique_id=502624045]
+[node name="Line" type="Button" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/VisualizerSelect" unique_id=502624045]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "Линия"
 
-[node name="Circle" type="Button" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer/VisualizerSelect" unique_id=1047547305]
+[node name="Circle" type="Button" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer/VisualizerSelect" unique_id=1047547305]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "Круг"
 
-[node name="Line4" type="HSeparator" parent="HBoxContainer/Settings/ScrollContainer/VBoxContainer" unique_id=1720413344]
+[node name="Line5" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1119969553]
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
@@ -184,8 +240,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
+mouse_filter = 2
 color = Color(1, 1, 1, 0)
 script = ExtResource("3_3npl6")
+
+[node name="OpneSettings" type="Button" parent="HBoxContainer/Visualizer/Visualizer" unique_id=1716357484]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+offset_right = 32.0
+offset_bottom = 32.0
+text = "⚙️"
 
 [node name="AudioPlayer" type="Panel" parent="HBoxContainer/Visualizer" unique_id=1466512643]
 custom_minimum_size = Vector2(0, 52)
@@ -198,9 +263,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -5.0
-offset_top = -79.0
-offset_right = 5.0
+offset_top = -77.0
 offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -223,6 +286,7 @@ text = "▶️"
 icon_alignment = 1
 
 [node name="Pause" type="Button" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/PlayButtons" unique_id=1978423621]
+visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -278,6 +342,7 @@ theme_override_constants/separation = 0
 alignment = 2
 
 [node name="Panel" type="Panel" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/VolumeButtons" unique_id=2028459021]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("11_mfg1m")
@@ -316,5 +381,8 @@ theme = ExtResource("11_mfg1m")
 text = "🔊"
 
 [node name="Other" type="Node" parent="." unique_id=803924923]
+
+[node name="WasapiCapturePlayer" type="AudioStreamPlayer" parent="Other" unique_id=1265609549]
+script = ExtResource("13_20oyh")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Other" unique_id=377325864]
