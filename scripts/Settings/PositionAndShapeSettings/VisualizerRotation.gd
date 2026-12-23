@@ -13,7 +13,6 @@ func _ready() -> void:
 func _on_value_changed(value: float) -> void:
 	if visualizer == null:
 		return
-	# Ползунок в градусах => переводим в радианы
 	visualizer.rotation_angle = deg_to_rad(value)
 
 #=============================================================================#
