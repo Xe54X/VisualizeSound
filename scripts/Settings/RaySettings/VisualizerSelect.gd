@@ -1,11 +1,11 @@
-extends HBoxContainer
+extends VBoxContainer
 
 #=============================================================================#
-@onready var button_line: Button = $Line
-@onready var button_circle: Button = $Circle
-@onready var visualizer: ColorRect = $"../../../../../VBoxContainer/Visualizer/Visualizer"
+@onready var button_line: Button = $Buttons/Line
+@onready var button_circle: Button = $Buttons/Circle
+@onready var visualizer: ColorRect = $"../../../../../../VBoxContainer/Visualizer/Visualizer"
 @onready var circle_radius: VBoxContainer = $"../CircleRadius"
-@onready var line_6: HSeparator = $"../Line6"
+@onready var line: HSeparator = $"../Line4"
 
 #=============================================================================#
 func _ready() -> void:
@@ -30,10 +30,10 @@ func _apply_mode(mode: String) -> void:
 	if mode == "circle":
 		visualizer.set_mode(visualizer.Mode.CIRCLE)
 		circle_radius.visible = true
-		line_6.visible = true
+		line.visible = true
 	else:
 		visualizer.set_mode(visualizer.Mode.LINE)
 		circle_radius.visible = false
-		line_6.visible = false
+		line.visible = false
 
 #=============================================================================#

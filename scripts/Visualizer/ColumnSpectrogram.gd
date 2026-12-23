@@ -25,6 +25,16 @@ var circle_radius: float = 0.0:
 		circle_radius = max(value, 0.0)
 		queue_redraw()
 
+var low_strength: float = 1.0:
+	set(value):
+		low_strength = value
+		queue_redraw()
+
+var high_strength: float = 1.0:
+	set(value):
+		high_strength = value
+		queue_redraw()
+
 #=============================================================================#
 func _ready() -> void:
 	call_deferred("_init_spectrum")
@@ -76,8 +86,8 @@ func _draw() -> void:
 		return
 	match mode:
 		Mode.LINE:
-			VisualizerDraw.draw_line_mode(self, spectrum, size, number_of_lines, line_width)
+			VisualizerDraw.draw_line_mode(self, spectrum, size, number_of_lines, line_width, low_strength, high_strength)
 		Mode.CIRCLE:
-			VisualizerDraw.draw_circle_mode(self, spectrum, size, number_of_lines, line_width, circle_radius)
+			VisualizerDraw.draw_circle_mode(self, spectrum, size, number_of_lines, line_width, circle_radius, low_strength, high_strength)
 
 #=============================================================================#

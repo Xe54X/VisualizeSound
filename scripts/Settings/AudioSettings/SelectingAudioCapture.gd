@@ -4,8 +4,8 @@ extends VBoxContainer
 @onready var button_integral: Button = $HBoxContainer/Integral
 @onready var button_external: Button = $HBoxContainer/External
 @onready var audio_select: VBoxContainer = $"../AudioSelect"
-@onready var wasapi_player: AudioStreamPlayer = $"../../../../../../Audio/WasapiCapturePlayer"
-@onready var audio_player: Panel = $"../../../../../VBoxContainer/AudioPlayer"
+@onready var wasapi_player: AudioStreamPlayer = $"../../../../../../../Audio/WasapiCapturePlayer"
+@onready var audio_player: Panel = $"../../../../../../VBoxContainer/AudioPlayer"
 @onready var line: HSeparator = $"../Line"
 
 #=============================================================================#
