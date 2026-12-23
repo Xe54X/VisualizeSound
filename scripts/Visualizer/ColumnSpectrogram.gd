@@ -15,6 +15,11 @@ var line_width: float = 3.0:
 		line_width = max(value, 1.0)
 		queue_redraw()
 
+var circle_radius: float = 0.0:
+	set(value):
+		circle_radius = max(value, 0.0)
+		queue_redraw()
+
 #=============================================================================#
 func _ready() -> void:
 	call_deferred("_init_spectrum")
@@ -68,6 +73,6 @@ func _draw() -> void:
 		Mode.LINE:
 			VisualizerDraw.draw_line_mode(self, spectrum, size, line_width)
 		Mode.CIRCLE:
-			VisualizerDraw.draw_circle_mode(self, spectrum, size, line_width)
+			VisualizerDraw.draw_circle_mode(self, spectrum, size, line_width, circle_radius)
 
 #=============================================================================#

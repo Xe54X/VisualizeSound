@@ -13,6 +13,7 @@
 [ext_resource type="Theme" uid="uid://cpkowiegsfox" path="res://theme/Panel/Visualizer.tres" id="5_t3tqm"]
 [ext_resource type="Script" uid="uid://dqg42srqjc8tg" path="res://scripts/Settings/VisualizerSelect.gd" id="6_b6uha"]
 [ext_resource type="Theme" uid="uid://dthfyp6250unn" path="res://theme/Panel/AudioPlayer.tres" id="7_b6uha"]
+[ext_resource type="Script" uid="uid://cjjn8infk2x77" path="res://scripts/Settings/CircleRadius.gd" id="10_hdpfn"]
 [ext_resource type="Script" uid="uid://cwke16fgn4kcq" path="res://scripts/Settings/LineWidth.gd" id="10_s5x80"]
 [ext_resource type="Theme" uid="uid://bnw58a1foky1n" path="res://theme/Buttons/Valume.tres" id="11_mfg1m"]
 [ext_resource type="Script" uid="uid://bsp4xwgsw1ymy" path="res://scripts/Visualizer/WasapiCapture.gd" id="13_20oyh"]
@@ -267,6 +268,27 @@ text = "Круг"
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
+[node name="CircleRadius" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=515755490]
+layout_mode = 2
+script = ExtResource("10_hdpfn")
+
+[node name="Label" type="Label" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/CircleRadius" unique_id=1077539094]
+layout_mode = 2
+text = "Радиус окружности"
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/CircleRadius" unique_id=1454674980]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+max_value = 500.0
+step = 10.0
+value = 150.0
+
+[node name="Line6" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=396195781]
+layout_mode = 2
+theme = ExtResource("2_t3tqm")
+
 [node name="LineWidth" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=630397779]
 layout_mode = 2
 script = ExtResource("10_s5x80")
@@ -281,8 +303,9 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 step = 5.0
+value = 20.0
 
-[node name="Line6" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=396195781]
+[node name="Line7" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=31996331]
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
