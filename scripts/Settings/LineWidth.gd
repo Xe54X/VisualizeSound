@@ -2,7 +2,7 @@ extends VBoxContainer
 
 #=============================================================================#
 @onready var slider_line_width: HSlider = $HSlider
-@onready var visualizer: ColorRect = $"../../../../../Visualizer/Visualizer/Visualizer"
+@onready var visualizer: ColorRect = $"../../../../../VBoxContainer/Visualizer/Visualizer"
 
 #=============================================================================#
 func _ready() -> void:

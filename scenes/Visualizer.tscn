@@ -41,6 +41,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = 0
 alignment = 1
 
@@ -48,7 +49,7 @@ alignment = 1
 z_index = 5
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 2
 theme = ExtResource("1_yuru4")
 script = ExtResource("2_2pr6q")
 
@@ -195,7 +196,6 @@ focus_mode = 0
 max_value = 2000.0
 step = 10.0
 value = 1000.0
-ticks_position = 3
 
 [node name="YCoordinate" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/VisualizerCoordinates" unique_id=858435710]
 layout_mode = 2
@@ -217,7 +217,6 @@ focus_mode = 0
 max_value = 2000.0
 step = 10.0
 value = 1000.0
-ticks_position = 3
 
 [node name="Line3" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=1036434401]
 layout_mode = 2
@@ -242,7 +241,6 @@ focus_mode = 0
 max_value = 500.0
 step = 10.0
 value = 250.0
-ticks_position = 3
 
 [node name="Line4" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=1720413344]
 layout_mode = 2
@@ -284,6 +282,10 @@ size_flags_horizontal = 4
 size_flags_vertical = 1
 step = 5.0
 
+[node name="Line6" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=396195781]
+layout_mode = 2
+theme = ExtResource("2_t3tqm")
+
 [node name="SectionLanguage" type="ScrollContainer" parent="HBoxContainer/Settings/VBoxContainer" unique_id=1901431557]
 visible = false
 layout_mode = 2
@@ -315,18 +317,18 @@ text = "Русский"
 layout_mode = 2
 text = "Английский"
 
-[node name="Visualizer" type="VBoxContainer" parent="HBoxContainer" unique_id=179568364]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1318045178]
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 19
 theme_override_constants/separation = 0
-alignment = 1
 
-[node name="Visualizer" type="Panel" parent="HBoxContainer/Visualizer" unique_id=554585674]
+[node name="Visualizer" type="Panel" parent="HBoxContainer/VBoxContainer" unique_id=554585674]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme = ExtResource("5_t3tqm")
 
-[node name="Visualizer" type="ColorRect" parent="HBoxContainer/Visualizer/Visualizer" unique_id=393903777]
+[node name="Visualizer" type="ColorRect" parent="HBoxContainer/VBoxContainer/Visualizer" unique_id=393903777]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -338,7 +340,7 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 script = ExtResource("3_3npl6")
 
-[node name="OpneSettings" type="Button" parent="HBoxContainer/Visualizer/Visualizer" unique_id=1716357484]
+[node name="OpneSettings" type="Button" parent="HBoxContainer/VBoxContainer/Visualizer" unique_id=1716357484]
 visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 1
@@ -347,13 +349,15 @@ offset_bottom = 32.0
 focus_mode = 0
 text = "◀"
 
-[node name="AudioPlayer" type="Panel" parent="HBoxContainer/Visualizer" unique_id=1466512643]
+[node name="AudioPlayer" type="Panel" parent="HBoxContainer/VBoxContainer" unique_id=1466512643]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 8
 theme = ExtResource("7_b6uha")
 script = ExtResource("2_ma0s2")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Visualizer/AudioPlayer" unique_id=105445142]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/AudioPlayer" unique_id=105445142]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -365,13 +369,13 @@ grow_vertical = 2
 theme_override_constants/separation = 15
 alignment = 1
 
-[node name="PlayButtons" type="HBoxContainer" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer" unique_id=1637680390]
+[node name="PlayButtons" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer" unique_id=1637680390]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 5
 alignment = 1
 
-[node name="Play" type="Button" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/PlayButtons" unique_id=440870423]
+[node name="Play" type="Button" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/PlayButtons" unique_id=440870423]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -380,7 +384,7 @@ focus_mode = 0
 text = "▶️"
 icon_alignment = 1
 
-[node name="Pause" type="Button" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/PlayButtons" unique_id=1978423621]
+[node name="Pause" type="Button" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/PlayButtons" unique_id=1978423621]
 visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -391,7 +395,7 @@ text = "⏸️
 "
 icon_alignment = 1
 
-[node name="Stop" type="Button" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/PlayButtons" unique_id=514130831]
+[node name="Stop" type="Button" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/PlayButtons" unique_id=514130831]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -400,13 +404,13 @@ focus_mode = 0
 text = "⏹️"
 icon_alignment = 1
 
-[node name="Track" type="HBoxContainer" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer" unique_id=1280143800]
+[node name="Track" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer" unique_id=1280143800]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 5
 alignment = 1
 
-[node name="AudioTime" type="Label" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/Track" unique_id=2101470395]
+[node name="AudioTime" type="Label" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/Track" unique_id=2101470395]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_vertical = 1
@@ -414,14 +418,14 @@ text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Track" type="HSlider" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/Track" unique_id=202620923]
+[node name="Track" type="HSlider" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/Track" unique_id=202620923]
 custom_minimum_size = Vector2(500, 32)
 layout_mode = 2
 size_flags_vertical = 1
 focus_mode = 0
 ticks_position = 3
 
-[node name="AudioLength" type="Label" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/Track" unique_id=1075476608]
+[node name="AudioLength" type="Label" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/Track" unique_id=1075476608]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_vertical = 1
@@ -429,20 +433,20 @@ text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VolumeButtons" type="VBoxContainer" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer" unique_id=1327201957]
+[node name="VolumeButtons" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer" unique_id=1327201957]
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 0
 alignment = 2
 
-[node name="Panel" type="Panel" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/VolumeButtons" unique_id=2028459021]
+[node name="Panel" type="Panel" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/VolumeButtons" unique_id=2028459021]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("11_mfg1m")
 
-[node name="VSlider" type="VSlider" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/VolumeButtons/Panel" unique_id=870222685]
+[node name="VSlider" type="VSlider" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/VolumeButtons/Panel" unique_id=870222685]
 custom_minimum_size = Vector2(32, 50)
 layout_mode = 1
 anchors_preset = 15
@@ -457,11 +461,11 @@ focus_mode = 0
 step = 10.0
 value = 100.0
 
-[node name="VolumeButtons" type="HBoxContainer" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/VolumeButtons" unique_id=1578823350]
+[node name="VolumeButtons" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/VolumeButtons" unique_id=1578823350]
 layout_mode = 2
 alignment = 1
 
-[node name="Mute" type="Button" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/VolumeButtons/VolumeButtons" unique_id=2122683357]
+[node name="Mute" type="Button" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/VolumeButtons/VolumeButtons" unique_id=2122683357]
 visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -470,7 +474,7 @@ focus_mode = 0
 theme = ExtResource("11_mfg1m")
 text = "🔇"
 
-[node name="Unmute" type="Button" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/VolumeButtons/VolumeButtons" unique_id=324184466]
+[node name="Unmute" type="Button" parent="HBoxContainer/VBoxContainer/AudioPlayer/HBoxContainer/VolumeButtons/VolumeButtons" unique_id=324184466]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_vertical = 4

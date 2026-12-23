@@ -2,7 +2,7 @@ extends Panel
 
 #=============================================================================#
 @onready var button_close_settings: Button = $VBoxContainer/Title/HBoxContainer/CloseSettings
-@onready var button_opne_settings: Button = $"../Visualizer/Visualizer/OpneSettings"
+@onready var button_opne_settings: Button = $"../VBoxContainer/Visualizer/OpneSettings"
 
 #=============================================================================#
 func _ready() -> void:

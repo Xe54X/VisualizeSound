@@ -2,7 +2,7 @@ extends VBoxContainer
 
 #=============================================================================#
 @onready var slider_size: HSlider = $HSlider
-@onready var visualizer: ColorRect = $"../../../../../Visualizer/Visualizer/Visualizer"
+@onready var visualizer: ColorRect = $"../../../../../VBoxContainer/Visualizer/Visualizer"
 
 #=============================================================================#
 const BASE_SIZE := 300.0
