@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://c2g5utylcipeo" path="res://scripts/Settings/PositionAndShapeSettings/PositionAndShapeSettingsButtons.gd" id="8_8q4w2"]
 [ext_resource type="Script" uid="uid://cjjn8infk2x77" path="res://scripts/Settings/RaySettings/CircleRadius.gd" id="10_hdpfn"]
 [ext_resource type="Script" uid="uid://cwke16fgn4kcq" path="res://scripts/Settings/RaySettings/WidthRays.gd" id="10_s5x80"]
+[ext_resource type="Script" uid="uid://x4aavo8cxve0" path="res://scripts/Settings/PositionAndShapeSettings/VisualizerRotation.gd" id="10_y0j5l"]
 [ext_resource type="Script" uid="uid://8m0dpynlxloq" path="res://scripts/Settings/RaySettings/RaySettingsButtons.gd" id="11_gstif"]
 [ext_resource type="Theme" uid="uid://bnw58a1foky1n" path="res://theme/Buttons/Valume.tres" id="11_mfg1m"]
 [ext_resource type="Script" uid="uid://bleu3e4rkdor2" path="res://scripts/Settings/RaySettings/NumberRays.gd" id="12_nh1nr"]
@@ -249,7 +250,6 @@ layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
 [node name="PositionAndShapeSettings" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=1362929283]
-visible = false
 layout_mode = 2
 
 [node name="VisualizerCoordinates" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings" unique_id=696280450]
@@ -304,6 +304,29 @@ scrollable = false
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
+[node name="VisualizerRotation" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings" unique_id=1392031356]
+layout_mode = 2
+script = ExtResource("10_y0j5l")
+
+[node name="Label" type="Label" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings/VisualizerRotation" unique_id=55361403]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Вращение"
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings/VisualizerRotation" unique_id=1131124587]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+focus_mode = 0
+max_value = 360.0
+scrollable = false
+
+[node name="Line2" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings" unique_id=396195781]
+layout_mode = 2
+theme = ExtResource("2_t3tqm")
+
 [node name="VisualizerSelect" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings" unique_id=1981422823]
 layout_mode = 2
 alignment = 1
@@ -329,7 +352,7 @@ layout_mode = 2
 focus_mode = 0
 text = "Круг"
 
-[node name="Line2" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings" unique_id=396195781]
+[node name="Line3" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings" unique_id=1702997026]
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
@@ -354,7 +377,7 @@ step = 10.0
 value = 250.0
 scrollable = false
 
-[node name="Line3" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings" unique_id=1702997026]
+[node name="Line4" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings" unique_id=1596775387]
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
@@ -377,7 +400,7 @@ step = 10.0
 value = 150.0
 scrollable = false
 
-[node name="Line4" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings" unique_id=1596775387]
+[node name="Line5" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/PositionAndShapeSettings" unique_id=1573313988]
 layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
@@ -412,6 +435,7 @@ layout_mode = 2
 theme = ExtResource("2_t3tqm")
 
 [node name="RaySettings" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer" unique_id=456262481]
+visible = false
 layout_mode = 2
 
 [node name="WidthRays" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/RaySettings" unique_id=630397779]
@@ -473,8 +497,10 @@ text = "Низкие частоты"
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
+focus_mode = 0
 max_value = 50.0
 value = 5.0
+scrollable = false
 
 [node name="HighFrequencies" type="VBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/RaySettings/RayStrength" unique_id=1130725868]
 layout_mode = 2
@@ -487,8 +513,10 @@ text = "Высокие частоты"
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
+focus_mode = 0
 max_value = 50.0
 value = 5.0
+scrollable = false
 
 [node name="Line3" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer/SectionVizualize/VBoxContainer/RaySettings" unique_id=250265896]
 layout_mode = 2
