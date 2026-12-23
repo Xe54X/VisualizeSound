@@ -1,7 +1,7 @@
 extends Panel
 
 #=============================================================================#
-@onready var audio_stream_player: AudioStreamPlayer = $"../../../Other/AudioStreamPlayer"
+@onready var audio_stream_player: AudioStreamPlayer = $"../../../Audio/AudioStreamPlayer"
 @onready var audio_time: Label = $HBoxContainer/Track/AudioTime
 @onready var audio_track: HSlider = $HBoxContainer/Track/Track
 @onready var audio_length: Label = $HBoxContainer/Track/AudioLength

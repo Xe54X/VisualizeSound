@@ -3,7 +3,7 @@ extends VBoxContainer
 #=============================================================================#
 @onready var label: Label = $Label
 @onready var buttn_select: Button = $Select
-@onready var audio_stream_player: AudioStreamPlayer = $"../../../../../../Other/AudioStreamPlayer"
+@onready var audio_stream_player: AudioStreamPlayer = $"../../../../../../Audio/AudioStreamPlayer"
 
 #=============================================================================#
 func _ready() -> void:

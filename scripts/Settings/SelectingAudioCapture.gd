@@ -4,8 +4,9 @@ extends VBoxContainer
 @onready var button_integral: Button = $HBoxContainer/Integral
 @onready var button_external: Button = $HBoxContainer/External
 @onready var audio_select: VBoxContainer = $"../AudioSelect"
-@onready var wasapi_player: AudioStreamPlayer = $"../../../../../../Other/WasapiCapturePlayer"
+@onready var wasapi_player: AudioStreamPlayer = $"../../../../../../Audio/WasapiCapturePlayer"
 @onready var audio_player: Panel = $"../../../../../Visualizer/AudioPlayer"
+@onready var line: HSeparator = $"../Line"
 
 #=============================================================================#
 func _ready() -> void:
@@ -27,14 +28,15 @@ func _on_external_pressed() -> void:
 func _apply_mode(mode: String) -> void:
 	if mode == "external":
 		audio_select.visible = false
+		line.visible = false
 		audio_player.visible = false
 		_stop_local_player()
-		# Заглушаем Master, но шина Audio продолжает работать для анализатора
 		AudioServer.set_bus_mute(0, true)
 		if wasapi_player and wasapi_player.has_method("start_capture"):
 			wasapi_player.start_capture()
 	else:
 		audio_select.visible = true
+		line.visible = true
 		audio_player.visible = true
 		AudioServer.set_bus_mute(0, false)
 		if wasapi_player and wasapi_player.has_method("stop_capture"):
@@ -48,3 +50,4 @@ func _stop_local_player() -> void:
 
 func _restart_local_player() -> void:
 	pass
+#=============================================================================#

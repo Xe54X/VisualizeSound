@@ -1,9 +1,11 @@
 extends AudioStreamPlayer
 
+#=============================================================================#
 var capture: WASAPILoopback
 var playback: AudioStreamGeneratorPlayback
 var _active: bool = false
 
+#=============================================================================#
 func _ready() -> void:
 	var generator := AudioStreamGenerator.new()
 	generator.mix_rate = 48000.0
@@ -11,22 +13,22 @@ func _ready() -> void:
 	stream = generator
 	bus = "Audio"
 
+#=============================================================================#
 func start_capture() -> void:
 	if _active:
 		return
 	_active = true
-	# Перезапускаем генератор заново, чтобы получить свежий playback
 	if playing:
 		stop()
 	play()
 	playback = get_stream_playback() as AudioStreamGeneratorPlayback
-	# Создаём новый захват
 	if capture != null:
 		capture.stop()
 		capture = null
 	capture = WASAPILoopback.new()
 	capture.start()
 
+#=============================================================================#
 func stop_capture() -> void:
 	if not _active:
 		return
@@ -38,6 +40,7 @@ func stop_capture() -> void:
 	if playing:
 		stop()
 
+#=============================================================================#
 func _process(_delta: float) -> void:
 	if not _active or playback == null or capture == null:
 		return
@@ -50,3 +53,5 @@ func _process(_delta: float) -> void:
 	frames = min(frames, available)
 	for i in frames:
 		playback.push_frame(Vector2(data[i * 2], data[i * 2 + 1]))
+
+#=============================================================================#

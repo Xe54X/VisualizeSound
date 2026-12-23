@@ -1,7 +1,7 @@
 extends Panel
 
 #=============================================================================#
-@onready var button_close_settings: Button = $VBoxContainer/CloseSettings
+@onready var button_close_settings: Button = $VBoxContainer/Title/HBoxContainer/CloseSettings
 @onready var button_opne_settings: Button = $"../Visualizer/Visualizer/OpneSettings"
 
 #=============================================================================#
