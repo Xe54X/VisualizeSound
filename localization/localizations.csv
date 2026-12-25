@@ -1,0 +1,27 @@
+id,ru,en
+loc_upda_t_Update0.0.0.1,Обновление 0.1,Update 0.1
+loc_upda_Update0.0.0.1,"• Добавлен визуалайзер ""Линия""
+• Добавлен визуалайзер ""Зеркальная линия""
+• Добавлен визуалайзер ""Круг""
+• Добавлен визуалайзер ""Квадрат""
+• Добавлен визуалайзер ""Триугольник""
+• Добавлена настройка расположение визуалайзера
+• Добавлена настройка размер визуалайзера
+• Добавлена настройка изменение цвета лучей
+• Добавлена настройка количество линий
+• Добавлена настройка изменение цвета фона
+• Добавлена настройка смещение низких частот
+• Добавлена настройка изменение радиуса фигуры
+• Добавлена настройка поворот визуалайзера","• Added visualizer Line
+• Added visualizer Mirrored line
+• Added visualizer Circle
+• Added visualizer Square
+• Added visualizer Triangle
+• Added visualizer position setting
+• Added visualizer size setting
+• Added ray color change setting
+• Added line count setting
+• Added background color change setting
+• Added low frequency offset setting
+• Added shape radius change setting
+• Added visualizer rotation setting"

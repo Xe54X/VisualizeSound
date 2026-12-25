@@ -1,0 +1,547 @@
+[gd_scene format=3 uid="uid://cjwd2joegxgl2"]
+
+[ext_resource type="Script" uid="uid://db5gntnsndskm" path="res://scripts/Settings/AudioSettings/AudioSettingsButtons.gd" id="1_ecoyw"]
+[ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Line.tres" id="2_xi3ej"]
+[ext_resource type="Script" uid="uid://b3n61y5051cgx" path="res://scripts/Settings/AudioSettings/SelectingAudioCapture.gd" id="3_sxx83"]
+[ext_resource type="Script" uid="uid://txhe36t81na3" path="res://scripts/Settings/AudioSettings/AudioSelect.gd" id="4_xarjk"]
+[ext_resource type="Script" uid="uid://c2g5utylcipeo" path="res://scripts/Settings/PositionAndShapeSettings/PositionAndShapeSettingsButtons.gd" id="5_vjusg"]
+[ext_resource type="Script" uid="uid://y7paidlr6qlu" path="res://scripts/Settings/PositionAndShapeSettings/VisualizerCoordinates.gd" id="6_5qba5"]
+[ext_resource type="Script" uid="uid://x4aavo8cxve0" path="res://scripts/Settings/PositionAndShapeSettings/VisualizerRotation.gd" id="7_nteha"]
+[ext_resource type="Script" uid="uid://dqg42srqjc8tg" path="res://scripts/Settings/VisualizerSelect.gd" id="8_ujcv4"]
+[ext_resource type="Script" uid="uid://c84i7o1rvxi1n" path="res://scripts/Settings/PositionAndShapeSettings/VisualizerSize.gd" id="9_rytb6"]
+[ext_resource type="Script" uid="uid://cjjn8infk2x77" path="res://scripts/Settings/PositionAndShapeSettings/ShapeRadius.gd" id="10_gci42"]
+[ext_resource type="Script" uid="uid://8m0dpynlxloq" path="res://scripts/Settings/RaySettings/RaySettingsButtons.gd" id="11_n1ago"]
+[ext_resource type="Script" uid="uid://cwke16fgn4kcq" path="res://scripts/Settings/RaySettings/RaysWidth.gd" id="12_gimmm"]
+[ext_resource type="Script" uid="uid://bleu3e4rkdor2" path="res://scripts/Settings/RaySettings/RaysNumber.gd" id="13_qllji"]
+[ext_resource type="Script" uid="uid://bygmpfud75fpm" path="res://scripts/Settings/RaySettings/RayStrength.gd" id="14_c7pab"]
+[ext_resource type="Script" uid="uid://br4fmgg3nlsf4" path="res://scripts/Settings/RaySettings/RaySmoothing.gd" id="15_vpvlr"]
+[ext_resource type="Script" uid="uid://bwhnrglvwi003" path="res://scripts/Settings/ColorSettings/ColorSettingsButtons.gd" id="16_whpas"]
+[ext_resource type="Script" uid="uid://dt5eplohbqrf6" path="res://scripts/Settings/ColorSettings/ColorRay.gd" id="17_uwe7l"]
+[ext_resource type="Script" uid="uid://cbvvey7d3jgs8" path="res://scripts/Settings/ColorSettings/ColorBg.gd" id="18_vgtpg"]
+
+[node name="SectionVizualizeSettings" type="ScrollContainer" unique_id=128801230]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=724384327]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="AudioSettingsButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=520951166]
+layout_mode = 2
+script = ExtResource("1_ecoyw")
+
+[node name="Closed" type="Button" parent="VBoxContainer/AudioSettingsButtons" unique_id=1191025466]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+text = "▶"
+
+[node name="Open" type="Button" parent="VBoxContainer/AudioSettingsButtons" unique_id=1588037778]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "▼"
+
+[node name="Label" type="Label" parent="VBoxContainer/AudioSettingsButtons" unique_id=1155171432]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 1
+text = "Настройки аудио"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line" type="HSeparator" parent="VBoxContainer" unique_id=882604819]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="AudioSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=952751374]
+visible = false
+layout_mode = 2
+
+[node name="SelectingAudioCapture" type="VBoxContainer" parent="VBoxContainer/AudioSettings" unique_id=1804154965]
+layout_mode = 2
+script = ExtResource("3_sxx83")
+
+[node name="Label" type="Label" parent="VBoxContainer/AudioSettings/SelectingAudioCapture" unique_id=2000327401]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Выбор захвата звука"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/AudioSettings/SelectingAudioCapture" unique_id=1404657277]
+layout_mode = 2
+alignment = 1
+
+[node name="Integral" type="Button" parent="VBoxContainer/AudioSettings/SelectingAudioCapture/HBoxContainer" unique_id=263792763]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+focus_mode = 0
+text = "Встроенный"
+
+[node name="External" type="Button" parent="VBoxContainer/AudioSettings/SelectingAudioCapture/HBoxContainer" unique_id=819895421]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+focus_mode = 0
+text = "Внешний"
+
+[node name="Line" type="HSeparator" parent="VBoxContainer/AudioSettings" unique_id=993419658]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="AudioSelect" type="VBoxContainer" parent="VBoxContainer/AudioSettings" unique_id=379957178]
+layout_mode = 2
+alignment = 1
+script = ExtResource("4_xarjk")
+
+[node name="Label" type="Label" parent="VBoxContainer/AudioSettings/AudioSelect" unique_id=1578767393]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "Выбрать аудио"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Select" type="Button" parent="VBoxContainer/AudioSettings/AudioSelect" unique_id=586319405]
+custom_minimum_size = Vector2(100, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Выбрать"
+
+[node name="Line2" type="HSeparator" parent="VBoxContainer/AudioSettings" unique_id=127677167]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="PositionAndShapeSettingsButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=727714935]
+layout_mode = 2
+script = ExtResource("5_vjusg")
+
+[node name="Closed" type="Button" parent="VBoxContainer/PositionAndShapeSettingsButtons" unique_id=764490440]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+text = "▶"
+
+[node name="Open" type="Button" parent="VBoxContainer/PositionAndShapeSettingsButtons" unique_id=1300728670]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "▼"
+
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettingsButtons" unique_id=271357140]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 1
+text = "Настройки позиции и форм"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2" type="HSeparator" parent="VBoxContainer" unique_id=1387417544]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="PositionAndShapeSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=1487660540]
+visible = false
+layout_mode = 2
+
+[node name="VisualizerCoordinates" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=341505291]
+layout_mode = 2
+script = ExtResource("6_5qba5")
+
+[node name="XCoordinate" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates" unique_id=872034147]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=1645904475]
+layout_mode = 2
+size_flags_vertical = 1
+text = "X Координата"
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=2074928647]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+focus_mode = 0
+max_value = 2000.0
+step = 10.0
+value = 1000.0
+scrollable = false
+
+[node name="YCoordinate" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates" unique_id=1801308040]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=18113072]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Y Координата"
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=1763929164]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+focus_mode = 0
+max_value = 2000.0
+step = 10.0
+value = 1000.0
+scrollable = false
+
+[node name="Line" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=209615703]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="VisualizerRotation" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=794523888]
+layout_mode = 2
+script = ExtResource("7_nteha")
+
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerRotation" unique_id=1719870435]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Вращение"
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerRotation" unique_id=898284178]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+focus_mode = 0
+max_value = 360.0
+scrollable = false
+
+[node name="Line2" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=1879357400]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="VisualizerSelect" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=637044190]
+layout_mode = 2
+alignment = 1
+script = ExtResource("8_ujcv4")
+
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect" unique_id=1934388378]
+layout_mode = 2
+text = "Выбор визуализации"
+
+[node name="Buttons" type="HBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect" unique_id=583849985]
+layout_mode = 2
+alignment = 1
+
+[node name="Line" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1283313149]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+focus_mode = 0
+text = "Линия"
+
+[node name="Circle" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=681062072]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+focus_mode = 0
+text = "Круг"
+
+[node name="Square" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1527743492]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+focus_mode = 0
+text = "Квадрат"
+
+[node name="Triangle" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1273866863]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+focus_mode = 0
+text = "Треугольник"
+
+[node name="Line3" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=14200060]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="VisualizerSize" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=578132503]
+layout_mode = 2
+script = ExtResource("9_rytb6")
+
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSize" unique_id=2058036846]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Размер"
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSize" unique_id=334185892]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+focus_mode = 0
+max_value = 500.0
+step = 10.0
+value = 250.0
+scrollable = false
+
+[node name="Line4" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=1364971980]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="ShapeRadius" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=1876336651]
+layout_mode = 2
+script = ExtResource("10_gci42")
+
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/ShapeRadius" unique_id=1122580452]
+layout_mode = 2
+text = "Радиус фигуры"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/ShapeRadius" unique_id=2058449893]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+focus_mode = 0
+max_value = 500.0
+step = 10.0
+value = 150.0
+scrollable = false
+
+[node name="Line5" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=667128628]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="RaySettingsButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=888570922]
+layout_mode = 2
+script = ExtResource("11_n1ago")
+
+[node name="Closed" type="Button" parent="VBoxContainer/RaySettingsButtons" unique_id=1633025362]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+text = "▶"
+
+[node name="Open" type="Button" parent="VBoxContainer/RaySettingsButtons" unique_id=50255885]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "▼"
+
+[node name="Label" type="Label" parent="VBoxContainer/RaySettingsButtons" unique_id=1832321350]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 1
+text = "Настройки лучей"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line3" type="HSeparator" parent="VBoxContainer" unique_id=1314564101]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="RaySettings" type="VBoxContainer" parent="VBoxContainer" unique_id=709565804]
+layout_mode = 2
+
+[node name="RaysWidth" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=2108846057]
+layout_mode = 2
+script = ExtResource("12_gimmm")
+
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaysWidth" unique_id=1507429614]
+layout_mode = 2
+text = "Ширина лучей"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaysWidth" unique_id=1745655644]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+focus_mode = 0
+step = 5.0
+value = 10.0
+scrollable = false
+
+[node name="Line" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=1507299797]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="RaysNumber" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=2063161956]
+layout_mode = 2
+script = ExtResource("13_qllji")
+
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaysNumber" unique_id=569372690]
+layout_mode = 2
+text = "Количество лучей"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaysNumber" unique_id=547850380]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+focus_mode = 0
+step = 5.0
+value = 50.0
+scrollable = false
+
+[node name="Line2" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=972967599]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="RayStrength" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=1726966172]
+layout_mode = 2
+script = ExtResource("14_c7pab")
+
+[node name="LowFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RayStrength" unique_id=1831540320]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RayStrength/LowFrequencies" unique_id=2051742454]
+layout_mode = 2
+text = "Низкие частоты"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RayStrength/LowFrequencies" unique_id=1024642968]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+max_value = 50.0
+value = 5.0
+scrollable = false
+
+[node name="HighFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RayStrength" unique_id=613634691]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RayStrength/HighFrequencies" unique_id=1847868273]
+layout_mode = 2
+text = "Высокие частоты"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RayStrength/HighFrequencies" unique_id=1731544318]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+max_value = 50.0
+value = 5.0
+scrollable = false
+
+[node name="Line3" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=1123006470]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="RaySmoothing" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=1254835305]
+layout_mode = 2
+script = ExtResource("15_vpvlr")
+
+[node name="Smoothing" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySmoothing" unique_id=217325090]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySmoothing/Smoothing" unique_id=1277898063]
+layout_mode = 2
+text = "Скругление лучей"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySmoothing/Smoothing" unique_id=375171770]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+max_value = 5.0
+scrollable = false
+
+[node name="TipSmoothing" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySmoothing" unique_id=1539668541]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySmoothing/TipSmoothing" unique_id=135257174]
+layout_mode = 2
+text = "Сглаживание кончиков"
+
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer/RaySettings/RaySmoothing/TipSmoothing" unique_id=1476152969]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Line4" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=146049204]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="ColorSettingsButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=2106530033]
+layout_mode = 2
+script = ExtResource("16_whpas")
+
+[node name="Closed" type="Button" parent="VBoxContainer/ColorSettingsButtons" unique_id=1092234120]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+text = "▶"
+
+[node name="Open" type="Button" parent="VBoxContainer/ColorSettingsButtons" unique_id=1793178397]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "▼"
+
+[node name="Label" type="Label" parent="VBoxContainer/ColorSettingsButtons" unique_id=2074994030]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 1
+text = "Настройки цвета"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line4" type="HSeparator" parent="VBoxContainer" unique_id=589846240]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="ColorSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=2094291562]
+visible = false
+layout_mode = 2
+
+[node name="ColorRay" type="VBoxContainer" parent="VBoxContainer/ColorSettings" unique_id=365393203]
+layout_mode = 2
+script = ExtResource("17_uwe7l")
+
+[node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorRay" unique_id=1392895902]
+layout_mode = 2
+text = "Цвет лучей"
+
+[node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorRay" unique_id=907778459]
+layout_mode = 2
+edit_alpha = false
+edit_intensity = false
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+presets_visible = false
+
+[node name="Line" type="HSeparator" parent="VBoxContainer/ColorSettings" unique_id=1010872896]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="ColorBg" type="VBoxContainer" parent="VBoxContainer/ColorSettings" unique_id=1013102859]
+layout_mode = 2
+script = ExtResource("18_vgtpg")
+
+[node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorBg" unique_id=1794077482]
+layout_mode = 2
+text = "Цвет фона"
+
+[node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorBg" unique_id=466327029]
+layout_mode = 2
+edit_alpha = false
+edit_intensity = false
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+presets_visible = false
+
+[node name="Line2" type="HSeparator" parent="VBoxContainer/ColorSettings" unique_id=24433888]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")

@@ -111,6 +111,10 @@ common/auto_focus_strategy=1
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/localizations.en.translation", "res://localization/localizations.ru.translation")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

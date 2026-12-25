@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://okquelnjn4uf"]
+
+[node name="SectionLanguage" type="ScrollContainer" unique_id=74286431]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=687985317]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="DELETE" type="Label" parent="VBoxContainer" unique_id=626454560]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "!!ПОКА НЕ РАБОТАЕТ!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1105633150]
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 2
+
+[node name="Russian" type="Button" parent="VBoxContainer/GridContainer" unique_id=1308050838]
+layout_mode = 2
+text = "Русский"
+
+[node name="English" type="Button" parent="VBoxContainer/GridContainer" unique_id=1649124672]
+layout_mode = 2
+text = "Английский"

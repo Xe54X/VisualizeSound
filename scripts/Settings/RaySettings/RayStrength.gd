@@ -6,10 +6,10 @@ extends VBoxContainer
 @onready var visualizer: ColorRect = $"../../../../../../VBoxContainer/Visualizer/Visualizer"
 
 #=============================================================================#
-const LOW_POWER := 1.3      # > 1 => ослабляет низкие
-const HIGH_POWER := 0.7     # < 1 => усиливает высокие
-const LOW_MULT := 0.5       # дополнительный множитель для низких
-const HIGH_MULT := 2.0      # дополнительный множитель для высоких
+const LOW_POWER := 1.3
+const HIGH_POWER := 0.7
+const LOW_MULT := 0.5
+const HIGH_MULT := 2.0
 
 #=============================================================================#
 func _ready() -> void:

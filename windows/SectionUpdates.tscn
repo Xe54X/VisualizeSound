@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dqiqntgwnnc4d"]
+
+[ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Line.tres" id="1_ye1ry"]
+
+[node name="SectionUpdates" type="ScrollContainer" unique_id=1904671883]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=460778602]
+layout_mode = 2
+
+[node name="Version_01" type="VBoxContainer" parent="VBoxContainer" unique_id=1617944025]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBoxContainer/Version_01" unique_id=932376640]
+layout_mode = 2
+text = "loc_upda_t_Update0.0.0.1"
+
+[node name="TextUpdate" type="Label" parent="VBoxContainer/Version_01" unique_id=1067482665]
+layout_mode = 2
+text = "loc_upda_Update0.0.0.1"
+
+[node name="Line" type="HSeparator" parent="VBoxContainer" unique_id=206560536]
+layout_mode = 2
+theme = ExtResource("1_ye1ry")
