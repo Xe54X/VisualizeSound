@@ -9,7 +9,7 @@ var _active: bool = false
 func _ready() -> void:
 	var generator := AudioStreamGenerator.new()
 	generator.mix_rate = 48000.0
-	generator.buffer_length = 0.05
+	generator.buffer_length = 0.03
 	stream = generator
 	bus = "Audio"
 

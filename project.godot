@@ -13,7 +13,7 @@ config_version=5
 config/name="Visualize Sound"
 run/main_scene="uid://x6oojn2twnp7"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://sprites/Icons/icon.svg"
+config/icon="uid://qqyh0bs25ul2"
 
 [audio]
 
@@ -29,6 +29,7 @@ ConfigManager="*uid://nqg6g2r2htqv"
 window/size/viewport_width=1150
 window/size/viewport_height=647
 window/size/resizable=false
+window/size/maximize_disabled=true
 window/vsync/vsync_mode=0
 
 [file_customization]
