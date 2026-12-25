@@ -21,6 +21,7 @@ buses/default_bus_layout="uid://bjcg8ecalm8jk"
 
 [autoload]
 
+FolderManager="*uid://cnnm75l0ex7x5"
 ConfigManager="*uid://nqg6g2r2htqv"
 
 [display]
