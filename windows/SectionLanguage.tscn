@@ -22,8 +22,8 @@ columns = 2
 
 [node name="Russian" type="Button" parent="VBoxContainer/GridContainer" unique_id=1308050838]
 layout_mode = 2
-text = "Русский"
+text = "loc_lang_Russian"
 
 [node name="English" type="Button" parent="VBoxContainer/GridContainer" unique_id=1649124672]
 layout_mode = 2
-text = "Английский"
+text = "loc_lang_English"

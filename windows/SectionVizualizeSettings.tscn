@@ -55,7 +55,7 @@ text = "▼"
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
-text = "Настройки аудио"
+text = "loc_sett_AudioSettings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -75,25 +75,26 @@ script = ExtResource("3_sxx83")
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_vertical = 1
-text = "Выбор захвата звука"
+text = "loc_sett_as_SelectingAudioCapture"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/AudioSettings/SelectingAudioCapture" unique_id=1404657277]
 layout_mode = 2
+theme_override_constants/separation = 5
 alignment = 1
 
 [node name="Integral" type="Button" parent="VBoxContainer/AudioSettings/SelectingAudioCapture/HBoxContainer" unique_id=263792763]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
-text = "Встроенный"
+text = "loc_sett_as_sac_Integral"
 
 [node name="External" type="Button" parent="VBoxContainer/AudioSettings/SelectingAudioCapture/HBoxContainer" unique_id=819895421]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
-text = "Внешний"
+text = "loc_sett_as_sac_External"
 
 [node name="Line" type="HSeparator" parent="VBoxContainer/AudioSettings" unique_id=993419658]
 layout_mode = 2
@@ -107,16 +108,16 @@ script = ExtResource("4_xarjk")
 [node name="Label" type="Label" parent="VBoxContainer/AudioSettings/AudioSelect" unique_id=1578767393]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-text = "Выбрать аудио"
+text = "loc_sett_as_sac_AudioSelect"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Select" type="Button" parent="VBoxContainer/AudioSettings/AudioSelect" unique_id=586319405]
-custom_minimum_size = Vector2(100, 32)
+custom_minimum_size = Vector2(305, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
-text = "Выбрать"
+text = "loc_sett_as_sac_Select"
 
 [node name="Line2" type="HSeparator" parent="VBoxContainer/AudioSettings" unique_id=127677167]
 layout_mode = 2
@@ -145,7 +146,7 @@ text = "▼"
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
-text = "Настройки позиции и форм"
+text = "loc_sett_PositionAndShapeSettings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -169,7 +170,7 @@ alignment = 1
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=1645904475]
 layout_mode = 2
 size_flags_vertical = 1
-text = "X Координата"
+text = "loc_sett_pass_XCoordinate"
 vertical_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=2074928647]
@@ -191,7 +192,7 @@ alignment = 1
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=18113072]
 layout_mode = 2
 size_flags_vertical = 1
-text = "Y Координата"
+text = "loc_sett_pass_YCoordinate"
 vertical_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=1763929164]
@@ -216,7 +217,7 @@ script = ExtResource("7_nteha")
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerRotation" unique_id=1719870435]
 layout_mode = 2
 size_flags_vertical = 1
-text = "Вращение"
+text = "loc_sett_pass_VisualizerRotation"
 vertical_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerRotation" unique_id=898284178]
@@ -239,7 +240,7 @@ script = ExtResource("8_ujcv4")
 
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect" unique_id=1934388378]
 layout_mode = 2
-text = "Выбор визуализации"
+text = "loc_sett_pass_VisualizerSelect"
 
 [node name="Buttons" type="HBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect" unique_id=583849985]
 layout_mode = 2
@@ -249,25 +250,25 @@ alignment = 1
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
-text = "Линия"
+text = "loc_sett_pass_vs_Line"
 
 [node name="Circle" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=681062072]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
-text = "Круг"
+text = "loc_sett_pass_vs_Circle"
 
 [node name="Square" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1527743492]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
-text = "Квадрат"
+text = "loc_sett_pass_vs_Square"
 
 [node name="Triangle" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1273866863]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
-text = "Треугольник"
+text = "loc_sett_pass_vs_Triangle"
 
 [node name="Line3" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=14200060]
 layout_mode = 2
@@ -280,7 +281,7 @@ script = ExtResource("9_rytb6")
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSize" unique_id=2058036846]
 layout_mode = 2
 size_flags_vertical = 1
-text = "Размер"
+text = "loc_sett_pass_VisualizerSize"
 vertical_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSize" unique_id=334185892]
@@ -304,7 +305,7 @@ script = ExtResource("10_gci42")
 
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/ShapeRadius" unique_id=1122580452]
 layout_mode = 2
-text = "Радиус фигуры"
+text = "loc_sett_pass_ShapeRadius"
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/ShapeRadius" unique_id=2058449893]
 custom_minimum_size = Vector2(350, 32)
@@ -344,7 +345,7 @@ text = "▼"
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
-text = "Настройки лучей"
+text = "loc_sett_RaySettingsButtons"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -362,7 +363,7 @@ script = ExtResource("12_gimmm")
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaysWidth" unique_id=1507429614]
 layout_mode = 2
-text = "Ширина лучей"
+text = "loc_sett_rsb_RaysWidth"
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaysWidth" unique_id=1745655644]
 custom_minimum_size = Vector2(350, 32)
@@ -384,7 +385,7 @@ script = ExtResource("13_qllji")
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaysNumber" unique_id=569372690]
 layout_mode = 2
-text = "Количество лучей"
+text = "loc_sett_rsb_RaysNumber"
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaysNumber" unique_id=547850380]
 custom_minimum_size = Vector2(350, 32)
@@ -409,7 +410,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RayStrength/LowFrequencies" unique_id=2051742454]
 layout_mode = 2
-text = "Низкие частоты"
+text = "loc_sett_rsb_LowFrequencies"
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RayStrength/LowFrequencies" unique_id=1024642968]
 custom_minimum_size = Vector2(350, 32)
@@ -425,7 +426,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RayStrength/HighFrequencies" unique_id=1847868273]
 layout_mode = 2
-text = "Высокие частоты"
+text = "loc_sett_rsb_HighFrequencies"
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RayStrength/HighFrequencies" unique_id=1731544318]
 custom_minimum_size = Vector2(350, 32)
@@ -449,7 +450,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySmoothing/Smoothing" unique_id=1277898063]
 layout_mode = 2
-text = "Скругление лучей"
+text = "loc_sett_rsb_Smoothing"
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySmoothing/Smoothing" unique_id=375171770]
 custom_minimum_size = Vector2(350, 32)
@@ -464,7 +465,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySmoothing/TipSmoothing" unique_id=135257174]
 layout_mode = 2
-text = "Полное скругление лучей"
+text = "loc_sett_rsb_TipSmoothing"
 
 [node name="CheckButton" type="CheckButton" parent="VBoxContainer/RaySettings/RaySmoothing/TipSmoothing" unique_id=1476152969]
 layout_mode = 2
@@ -498,7 +499,7 @@ text = "▼"
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
-text = "Настройки цвета"
+text = "loc_sett_ColorSettingsButtons"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -516,7 +517,7 @@ script = ExtResource("17_uwe7l")
 
 [node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorRay" unique_id=1392895902]
 layout_mode = 2
-text = "Цвет лучей"
+text = "loc_sett_csb_ColorRay"
 
 [node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorRay" unique_id=907778459]
 layout_mode = 2
@@ -538,7 +539,7 @@ script = ExtResource("18_vgtpg")
 
 [node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorBg" unique_id=1794077482]
 layout_mode = 2
-text = "Цвет фона"
+text = "loc_sett_csb_ColorBg"
 
 [node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorBg" unique_id=466327029]
 layout_mode = 2
