@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cjwd2joegxgl2"]
 
 [ext_resource type="Script" uid="uid://db5gntnsndskm" path="res://scripts/Settings/AudioSettings/AudioSettingsButtons.gd" id="1_ecoyw"]
+[ext_resource type="Theme" uid="uid://bfbblsxompah3" path="res://theme/Buttons/Close-OpenButtons.tres" id="2_sxx83"]
 [ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Line.tres" id="2_xi3ej"]
 [ext_resource type="Script" uid="uid://b3n61y5051cgx" path="res://scripts/Settings/AudioSettings/SelectingAudioCapture.gd" id="3_sxx83"]
 [ext_resource type="Script" uid="uid://txhe36t81na3" path="res://scripts/Settings/AudioSettings/AudioSelect.gd" id="4_xarjk"]
+[ext_resource type="Theme" uid="uid://bxr2foexs8c3j" path="res://theme/Buttons/Settings.tres" id="4_xi3ej"]
 [ext_resource type="Script" uid="uid://c2g5utylcipeo" path="res://scripts/Settings/PositionAndShapeSettings/PositionAndShapeSettingsButtons.gd" id="5_vjusg"]
 [ext_resource type="Script" uid="uid://y7paidlr6qlu" path="res://scripts/Settings/PositionAndShapeSettings/VisualizerCoordinates.gd" id="6_5qba5"]
 [ext_resource type="Script" uid="uid://x4aavo8cxve0" path="res://scripts/Settings/PositionAndShapeSettings/VisualizerRotation.gd" id="7_nteha"]
@@ -41,6 +43,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 focus_mode = 0
+theme = ExtResource("2_sxx83")
 text = "▶"
 
 [node name="Open" type="Button" parent="VBoxContainer/AudioSettingsButtons" unique_id=1588037778]
@@ -49,6 +52,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 focus_mode = 0
+theme = ExtResource("2_sxx83")
 text = "▼"
 
 [node name="Label" type="Label" parent="VBoxContainer/AudioSettingsButtons" unique_id=1155171432]
@@ -88,12 +92,14 @@ alignment = 1
 custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 text = "loc_sett_as_sac_Integral"
 
 [node name="External" type="Button" parent="VBoxContainer/AudioSettings/SelectingAudioCapture/HBoxContainer" unique_id=819895421]
 custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 text = "loc_sett_as_sac_External"
 
 [node name="Line" type="HSeparator" parent="VBoxContainer/AudioSettings" unique_id=993419658]
@@ -117,6 +123,7 @@ custom_minimum_size = Vector2(305, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 text = "loc_sett_as_sac_Select"
 
 [node name="Line2" type="HSeparator" parent="VBoxContainer/AudioSettings" unique_id=127677167]
@@ -132,6 +139,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 focus_mode = 0
+theme = ExtResource("2_sxx83")
 text = "▶"
 
 [node name="Open" type="Button" parent="VBoxContainer/PositionAndShapeSettingsButtons" unique_id=1300728670]
@@ -140,6 +148,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 focus_mode = 0
+theme = ExtResource("2_sxx83")
 text = "▼"
 
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettingsButtons" unique_id=271357140]
@@ -179,6 +188,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 max_value = 2000.0
 step = 10.0
 value = 1000.0
@@ -201,6 +211,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 max_value = 2000.0
 step = 10.0
 value = 1000.0
@@ -226,7 +237,9 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 max_value = 360.0
+value = 180.0
 scrollable = false
 
 [node name="Line2" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=1879357400]
@@ -242,32 +255,37 @@ script = ExtResource("8_ujcv4")
 layout_mode = 2
 text = "loc_sett_pass_VisualizerSelect"
 
-[node name="Buttons" type="HBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect" unique_id=583849985]
+[node name="Buttons" type="GridContainer" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect" unique_id=230563797]
 layout_mode = 2
-alignment = 1
+size_flags_horizontal = 4
+columns = 2
 
 [node name="Line" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1283313149]
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 text = "loc_sett_pass_vs_Line"
 
 [node name="Circle" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=681062072]
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 text = "loc_sett_pass_vs_Circle"
 
 [node name="Square" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1527743492]
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 text = "loc_sett_pass_vs_Square"
 
 [node name="Triangle" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1273866863]
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 text = "loc_sett_pass_vs_Triangle"
 
 [node name="Line3" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=14200060]
@@ -290,6 +308,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 max_value = 500.0
 step = 10.0
 value = 250.0
@@ -313,6 +332,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 max_value = 500.0
 step = 10.0
 value = 150.0
@@ -331,6 +351,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 focus_mode = 0
+theme = ExtResource("2_sxx83")
 text = "▶"
 
 [node name="Open" type="Button" parent="VBoxContainer/RaySettingsButtons" unique_id=50255885]
@@ -339,6 +360,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 focus_mode = 0
+theme = ExtResource("2_sxx83")
 text = "▼"
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettingsButtons" unique_id=1832321350]
@@ -371,6 +393,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 step = 5.0
 value = 10.0
 scrollable = false
@@ -393,6 +416,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 step = 5.0
 value = 50.0
 scrollable = false
@@ -417,6 +441,7 @@ custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 max_value = 50.0
 value = 5.0
 scrollable = false
@@ -433,6 +458,7 @@ custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 max_value = 50.0
 value = 5.0
 scrollable = false
@@ -457,6 +483,7 @@ custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 max_value = 5.0
 scrollable = false
 
@@ -471,6 +498,7 @@ text = "loc_sett_rsb_TipSmoothing"
 layout_mode = 2
 size_flags_horizontal = 6
 focus_mode = 0
+theme = ExtResource("4_xi3ej")
 
 [node name="Line4" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=146049204]
 layout_mode = 2
@@ -485,6 +513,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 focus_mode = 0
+theme = ExtResource("2_sxx83")
 text = "▶"
 
 [node name="Open" type="Button" parent="VBoxContainer/ColorSettingsButtons" unique_id=1793178397]
@@ -493,6 +522,7 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 focus_mode = 0
+theme = ExtResource("2_sxx83")
 text = "▼"
 
 [node name="Label" type="Label" parent="VBoxContainer/ColorSettingsButtons" unique_id=2074994030]
@@ -521,7 +551,9 @@ text = "loc_sett_csb_ColorRay"
 
 [node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorRay" unique_id=907778459]
 layout_mode = 2
+size_flags_horizontal = 4
 focus_behavior_recursive = 1
+theme = ExtResource("4_xi3ej")
 edit_alpha = false
 edit_intensity = false
 sampler_visible = false
@@ -531,19 +563,23 @@ presets_visible = false
 
 [node name="Line" type="HSeparator" parent="VBoxContainer/ColorSettings" unique_id=1010872896]
 layout_mode = 2
-theme = ExtResource("2_xi3ej")
+theme = ExtResource("4_xi3ej")
 
 [node name="ColorBg" type="VBoxContainer" parent="VBoxContainer/ColorSettings" unique_id=1013102859]
 layout_mode = 2
+theme = ExtResource("4_xi3ej")
 script = ExtResource("18_vgtpg")
 
 [node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorBg" unique_id=1794077482]
 layout_mode = 2
+theme = ExtResource("4_xi3ej")
 text = "loc_sett_csb_ColorBg"
 
 [node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorBg" unique_id=466327029]
 layout_mode = 2
+size_flags_horizontal = 4
 focus_behavior_recursive = 1
+theme = ExtResource("4_xi3ej")
 edit_alpha = false
 edit_intensity = false
 sampler_visible = false

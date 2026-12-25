@@ -2,8 +2,8 @@
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_7ua6m"]
 color = Color(0, 0, 0, 0.50980395)
-grow_begin = -10.0
-grow_end = -10.0
+grow_begin = 0.0
+grow_end = 0.0
 thickness = 2
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_c275b"]

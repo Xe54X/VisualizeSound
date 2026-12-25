@@ -1,0 +1,17 @@
+[gd_resource type="Theme" format=3 uid="uid://bfbblsxompah3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ckfyx"]
+bg_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o60nk"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+
+[resource]
+Button/styles/focus = SubResource("StyleBoxFlat_ckfyx")
+Button/styles/hover = SubResource("StyleBoxFlat_ckfyx")
+Button/styles/normal = SubResource("StyleBoxFlat_o60nk")
+Button/styles/pressed = SubResource("StyleBoxFlat_o60nk")

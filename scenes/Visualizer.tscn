@@ -6,7 +6,10 @@
 [ext_resource type="Script" uid="uid://cih5kmijpxcuo" path="res://scripts/Visualizer/ColumnSpectrogram.gd" id="3_3npl6"]
 [ext_resource type="Script" uid="uid://dyi5d5ojml1g7" path="res://scripts/Settings/SelectSections.gd" id="3_njtmi"]
 [ext_resource type="PackedScene" uid="uid://cjwd2joegxgl2" path="res://windows/SectionVizualizeSettings.tscn" id="4_20oyh"]
+[ext_resource type="Theme" uid="uid://bxr2foexs8c3j" path="res://theme/Buttons/Settings.tres" id="4_njtmi"]
+[ext_resource type="Theme" uid="uid://g1uocr22sa8c" path="res://theme/Buttons/SectionsButton.tres" id="4_s5x80"]
 [ext_resource type="PackedScene" uid="uid://okquelnjn4uf" path="res://windows/SectionLanguage.tscn" id="5_ifs0x"]
+[ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Line.tres" id="5_s5x80"]
 [ext_resource type="Theme" uid="uid://cpkowiegsfox" path="res://theme/Panel/Visualizer.tres" id="5_t3tqm"]
 [ext_resource type="PackedScene" uid="uid://b2qhv3jys6u2t" path="res://windows/SectionSample.tscn" id="6_njtmi"]
 [ext_resource type="Theme" uid="uid://dthfyp6250unn" path="res://theme/Panel/AudioPlayer.tres" id="7_b6uha"]
@@ -16,12 +19,43 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbg6p"]
 bg_color = Color(1, 1, 1, 0.11764706)
-border_width_right = 2
-border_width_bottom = 2
 border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Theme" id="Theme_k3m3l"]
 Panel/styles/panel = SubResource("StyleBoxFlat_vbg6p")
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_s5x80"]
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_njtmi"]
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_7ua6m"]
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sxx83"]
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yejwe"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b4wo4"]
+bg_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
 
 [node name="Visualizer" type="Control" unique_id=1232381659]
 layout_mode = 3
@@ -71,30 +105,45 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -2.0
-offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer" unique_id=2031441927]
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_horizontal = 3
+horizontal_scroll_mode = 3
 
 [node name="Buttons" type="HBoxContainer" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer" unique_id=308093095]
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
 
 [node name="Visualize" type="Button" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=1344815077]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
+theme = ExtResource("4_s5x80")
 text = "loc_sect_Visualize"
+
+[node name="Line" type="VSeparator" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=2081364751]
+layout_mode = 2
+theme = ExtResource("5_s5x80")
+theme_override_styles/separator = SubResource("StyleBoxLine_s5x80")
 
 [node name="Language" type="Button" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=717788593]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
+theme = ExtResource("4_s5x80")
 text = "loc_sect_Language"
+
+[node name="Line2" type="VSeparator" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=1254355157]
+layout_mode = 2
+theme = ExtResource("5_s5x80")
+theme_override_styles/separator = SubResource("StyleBoxLine_s5x80")
 
 [node name="Sample" type="Button" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=1076586796]
 visible = false
@@ -103,11 +152,28 @@ layout_mode = 2
 focus_mode = 0
 text = "Шаблоны"
 
+[node name="Line3" type="VSeparator" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=1626242449]
+visible = false
+layout_mode = 2
+theme = ExtResource("5_s5x80")
+theme_override_styles/separator = SubResource("StyleBoxLine_s5x80")
+
 [node name="Updates" type="Button" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=591682543]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
+theme = ExtResource("4_s5x80")
 text = "loc_sect_Update"
+
+[node name="Line4" type="VSeparator" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=1190596776]
+layout_mode = 2
+theme = ExtResource("5_s5x80")
+theme_override_styles/separator = SubResource("StyleBoxLine_s5x80")
+
+[node name="Line" type="VSeparator" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer" unique_id=139416838]
+layout_mode = 2
+theme = ExtResource("5_s5x80")
+theme_override_styles/separator = SubResource("StyleBoxLine_njtmi")
 
 [node name="CloseSettings" type="Button" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer" unique_id=1592949425]
 z_index = 1
@@ -115,7 +181,13 @@ custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 8
 focus_mode = 0
+theme = ExtResource("4_njtmi")
 text = "❌"
+
+[node name="Line" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer" unique_id=1167033538]
+layout_mode = 2
+theme = ExtResource("5_s5x80")
+theme_override_styles/separator = SubResource("StyleBoxLine_7ua6m")
 
 [node name="SectionVisualizeSettings" parent="HBoxContainer/Settings/VBoxContainer" unique_id=128801230 instance=ExtResource("4_20oyh")]
 layout_mode = 2
@@ -135,6 +207,11 @@ size_flags_vertical = 3
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="Line" type="VSeparator" parent="HBoxContainer" unique_id=998737179]
+layout_mode = 2
+theme = ExtResource("5_s5x80")
+theme_override_styles/separator = SubResource("StyleBoxLine_sxx83")
 
 [node name="Visualizer" type="VBoxContainer" parent="HBoxContainer" unique_id=1318045178]
 layout_mode = 2
@@ -166,6 +243,11 @@ layout_mode = 1
 offset_right = 32.0
 offset_bottom = 32.0
 focus_mode = 0
+theme = ExtResource("4_njtmi")
+theme_override_styles/normal = SubResource("StyleBoxFlat_yejwe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yejwe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b4wo4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_b4wo4")
 text = "◀"
 
 [node name="AudioPlayer" type="Panel" parent="HBoxContainer/Visualizer" unique_id=1466512643]
@@ -200,6 +282,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_mode = 0
+theme = ExtResource("11_mfg1m")
 text = "▶️"
 icon_alignment = 1
 
@@ -210,6 +293,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_mode = 0
+theme = ExtResource("11_mfg1m")
 text = "⏸️
 "
 icon_alignment = 1
@@ -220,6 +304,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_mode = 0
+theme = ExtResource("11_mfg1m")
 text = "⏹️"
 icon_alignment = 1
 
@@ -233,6 +318,7 @@ alignment = 1
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_vertical = 1
+theme = ExtResource("11_mfg1m")
 text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -242,6 +328,8 @@ custom_minimum_size = Vector2(500, 32)
 layout_mode = 2
 size_flags_vertical = 1
 focus_mode = 0
+theme = ExtResource("11_mfg1m")
+value = 11.0
 scrollable = false
 ticks_position = 3
 
@@ -249,6 +337,7 @@ ticks_position = 3
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_vertical = 1
+theme = ExtResource("11_mfg1m")
 text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -257,7 +346,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 size_flags_vertical = 8
-theme_override_constants/separation = 0
+theme_override_constants/separation = -10
 alignment = 2
 
 [node name="Panel" type="Panel" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/VolumeButtons" unique_id=2028459021]
@@ -280,6 +369,7 @@ size_flags_horizontal = 1
 focus_mode = 0
 step = 10.0
 value = 100.0
+scrollable = false
 
 [node name="VolumeButtons" type="HBoxContainer" parent="HBoxContainer/Visualizer/AudioPlayer/HBoxContainer/VolumeButtons" unique_id=1578823350]
 layout_mode = 2

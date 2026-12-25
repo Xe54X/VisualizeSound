@@ -1,0 +1,47 @@
+[gd_resource type="Theme" format=3 uid="uid://bxr2foexs8c3j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bnctd"]
+bg_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ifs0x"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f5bxs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdpfn"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s5x80"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[resource]
+Button/constants/h_separation = 0
+Button/styles/focus = SubResource("StyleBoxFlat_bnctd")
+Button/styles/hover = SubResource("StyleBoxFlat_bnctd")
+Button/styles/normal = SubResource("StyleBoxFlat_ifs0x")
+Button/styles/pressed = SubResource("StyleBoxFlat_ifs0x")
+CheckButton/constants/h_separation = 0
+CheckButton/styles/disabled = SubResource("StyleBoxEmpty_f5bxs")
+CheckButton/styles/focus = SubResource("StyleBoxEmpty_f5bxs")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_f5bxs")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_f5bxs")
+CheckButton/styles/normal = SubResource("StyleBoxEmpty_f5bxs")
+CheckButton/styles/pressed = SubResource("StyleBoxEmpty_f5bxs")
+ColorPicker/constants/margin = 10
+ColorPicker/constants/sv_height = 200
+ColorPicker/constants/sv_width = 200
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_hdpfn")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_hdpfn")
+HSlider/styles/slider = SubResource("StyleBoxFlat_s5x80")

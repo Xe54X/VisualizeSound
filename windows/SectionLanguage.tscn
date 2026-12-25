@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://okquelnjn4uf"]
 
 [ext_resource type="Script" uid="uid://dhwx5g7aiqce" path="res://scripts/Language.gd" id="1_o22fj"]
+[ext_resource type="Theme" uid="uid://bxr2foexs8c3j" path="res://theme/Buttons/Settings.tres" id="2_jig5g"]
 
 [node name="SectionLanguage" type="ScrollContainer" unique_id=74286431]
 anchors_preset = 15
@@ -21,9 +22,13 @@ size_flags_horizontal = 4
 columns = 2
 
 [node name="Russian" type="Button" parent="VBoxContainer/GridContainer" unique_id=1308050838]
+custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
+theme = ExtResource("2_jig5g")
 text = "loc_lang_Russian"
 
 [node name="English" type="Button" parent="VBoxContainer/GridContainer" unique_id=1649124672]
+custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
+theme = ExtResource("2_jig5g")
 text = "loc_lang_English"

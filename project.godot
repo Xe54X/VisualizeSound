@@ -26,6 +26,8 @@ ConfigManager="*uid://nqg6g2r2htqv"
 
 [display]
 
+window/size/viewport_width=1150
+window/size/viewport_height=647
 window/size/resizable=false
 window/vsync/vsync_mode=0
 
