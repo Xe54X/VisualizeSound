@@ -2,7 +2,7 @@ extends VBoxContainer
 
 #=============================================================================#
 @onready var color_picker: ColorPicker = $ColorPicker
-@onready var visualizer: ColorRect = $"../../../../../../VBoxContainer/Visualizer/Visualizer"
+@onready var visualizer: ColorRect = $"../../../../../../Visualizer/Visualizer/Visualizer"
 
 #=============================================================================#
 func _ready() -> void:

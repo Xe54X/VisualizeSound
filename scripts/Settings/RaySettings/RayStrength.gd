@@ -3,7 +3,7 @@ extends VBoxContainer
 #=============================================================================#
 @onready var slider_low_frequencies: HSlider = $LowFrequencies/HSlider
 @onready var slider_high_frequencies: HSlider = $HighFrequencies/HSlider
-@onready var visualizer: ColorRect = $"../../../../../../VBoxContainer/Visualizer/Visualizer"
+@onready var visualizer: ColorRect = $"../../../../../../Visualizer/Visualizer/Visualizer"
 
 #=============================================================================#
 const LOW_POWER := 1.3

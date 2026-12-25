@@ -5,7 +5,7 @@ extends VBoxContainer
 @onready var button_circle: Button = $Buttons/Circle
 @onready var button_square: Button = $Buttons/Square
 @onready var button_triangle: Button = $Buttons/Triangle
-@onready var visualizer: ColorRect = $"../../../../../../VBoxContainer/Visualizer/Visualizer"
+@onready var visualizer: ColorRect = $"../../../../../../Visualizer/Visualizer/Visualizer"
 @onready var shape_radius: VBoxContainer = $"../ShapeRadius"
 @onready var line: HSeparator = $"../Line4"
 

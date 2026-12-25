@@ -1,24 +1,19 @@
 [gd_scene format=3 uid="uid://okquelnjn4uf"]
 
+[ext_resource type="Script" uid="uid://dhwx5g7aiqce" path="res://scripts/Language.gd" id="1_o22fj"]
+
 [node name="SectionLanguage" type="ScrollContainer" unique_id=74286431]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_o22fj")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=687985317]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
-
-[node name="DELETE" type="Label" parent="VBoxContainer" unique_id=626454560]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_constants/outline_size = 5
-text = "!!ПОКА НЕ РАБОТАЕТ!!"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1105633150]
 layout_mode = 2

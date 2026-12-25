@@ -48,6 +48,7 @@ visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
+focus_mode = 0
 text = "▼"
 
 [node name="Label" type="Label" parent="VBoxContainer/AudioSettingsButtons" unique_id=1155171432]
@@ -137,6 +138,7 @@ visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
+focus_mode = 0
 text = "▼"
 
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettingsButtons" unique_id=271357140]
@@ -335,6 +337,7 @@ visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
+focus_mode = 0
 text = "▼"
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettingsButtons" unique_id=1832321350]
@@ -350,6 +353,7 @@ layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
 [node name="RaySettings" type="VBoxContainer" parent="VBoxContainer" unique_id=709565804]
+visible = false
 layout_mode = 2
 
 [node name="RaysWidth" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=2108846057]
@@ -460,11 +464,12 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySmoothing/TipSmoothing" unique_id=135257174]
 layout_mode = 2
-text = "Сглаживание кончиков"
+text = "Полное скругление лучей"
 
 [node name="CheckButton" type="CheckButton" parent="VBoxContainer/RaySettings/RaySmoothing/TipSmoothing" unique_id=1476152969]
 layout_mode = 2
 size_flags_horizontal = 6
+focus_mode = 0
 
 [node name="Line4" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=146049204]
 layout_mode = 2
@@ -486,6 +491,7 @@ visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
+focus_mode = 0
 text = "▼"
 
 [node name="Label" type="Label" parent="VBoxContainer/ColorSettingsButtons" unique_id=2074994030]
@@ -514,6 +520,7 @@ text = "Цвет лучей"
 
 [node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorRay" unique_id=907778459]
 layout_mode = 2
+focus_behavior_recursive = 1
 edit_alpha = false
 edit_intensity = false
 sampler_visible = false
@@ -535,6 +542,7 @@ text = "Цвет фона"
 
 [node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorBg" unique_id=466327029]
 layout_mode = 2
+focus_behavior_recursive = 1
 edit_alpha = false
 edit_intensity = false
 sampler_visible = false

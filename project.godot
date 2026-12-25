@@ -19,6 +19,10 @@ config/icon="res://sprites/Icons/icon.svg"
 
 buses/default_bus_layout="uid://bjcg8ecalm8jk"
 
+[autoload]
+
+ConfigManager="*uid://nqg6g2r2htqv"
+
 [display]
 
 window/size/resizable=false

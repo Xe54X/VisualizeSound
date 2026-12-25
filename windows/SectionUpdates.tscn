@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dqiqntgwnnc4d"]
 
+[ext_resource type="Theme" uid="uid://b6lekwn7foelf" path="res://theme/Updates/UpdatesTitle.tres" id="1_y1mjm"]
 [ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Line.tres" id="1_ye1ry"]
+[ext_resource type="Theme" uid="uid://dyv75ppay0ale" path="res://theme/Updates/UpdatesText.tres" id="2_2gs5h"]
 
 [node name="SectionUpdates" type="ScrollContainer" unique_id=1904671883]
 anchors_preset = 15
@@ -11,17 +13,23 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=460778602]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Version_01" type="VBoxContainer" parent="VBoxContainer" unique_id=1617944025]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="Title" type="Label" parent="VBoxContainer/Version_01" unique_id=932376640]
 layout_mode = 2
+theme = ExtResource("1_y1mjm")
 text = "loc_upda_t_Update0.0.0.1"
+autowrap_mode = 2
 
 [node name="TextUpdate" type="Label" parent="VBoxContainer/Version_01" unique_id=1067482665]
 layout_mode = 2
+theme = ExtResource("2_2gs5h")
 text = "loc_upda_Update0.0.0.1"
+autowrap_mode = 2
 
 [node name="Line" type="HSeparator" parent="VBoxContainer" unique_id=206560536]
 layout_mode = 2
