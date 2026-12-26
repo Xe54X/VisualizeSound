@@ -8,19 +8,37 @@ const MIN_BAR_LEN := 2.0
 const CORNER_SEGMENTS := 8
 
 #=============================================================================#
-static func draw_line_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnalyzerInstance, area: Vector2, bars: int, line_width: float = 3.0, low_strength: float = 1.0, high_strength: float = 1.0, rotation_angle: float = 0.0, ray_color: Color = Color.WHITE, corner_radius: float = 0.0, round_top_only: bool = true, mirrored: bool = false) -> void:
+static func _band_magnitude(spectrum: AudioEffectSpectrumAnalyzerInstance, i: int, bars: int, frequency_shift: float) -> float:
+	var log_range: float = log(FREQ_MAX / FREQ_MIN) / log(2.0)
+	var shift_octaves: float = -frequency_shift / 12.0
+	var f0_frac: float = float(i) / float(bars) + shift_octaves / log_range
+	var f1_frac: float = float(i + 1) / float(bars) + shift_octaves / log_range
+	var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, fposmod(f0_frac, 1.0))
+	var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, fposmod(f1_frac, 1.0))
+	if f1 >= f0:
+		return spectrum.get_magnitude_for_frequency_range(f0, f1).length()
+	var log_f0: float = log(f0)
+	var log_f1: float = log(f1)
+	var log_max: float = log(FREQ_MAX)
+	var log_min: float = log(FREQ_MIN)
+	var part1_frac: float = (log_max - log_f0) / (log_max - log_min)
+	var part2_frac: float = (log_f1 - log_min) / (log_max - log_min)
+	var m1: float = spectrum.get_magnitude_for_frequency_range(f0, FREQ_MAX).length()
+	var m2: float = spectrum.get_magnitude_for_frequency_range(FREQ_MIN, f1).length()
+	return m1 * part1_frac + m2 * part2_frac
+
+#=============================================================================#
+static func draw_line_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnalyzerInstance, area: Vector2, bars: int, line_width: float = 3.0, low_strength: float = 1.0, high_strength: float = 1.0, rotation_angle: float = 0.0, ray_color: Color = Color.WHITE, corner_radius: float = 0.0, round_top_only: bool = true, mirrored: bool = false, frequency_shift: float = 0.0) -> void:
 	bars = max(bars, 1)
 	var viz_w: float = min(area.x, 800.0)
 	var viz_h: float = min(area.y, 300.0)
 	var origin_x: float = (area.x - viz_w) / 2.0
 	var origin_y: float = (area.y - viz_h) / 2.0
 	var bar_w: float = viz_w / float(bars)
-	var pivot: Vector2 = Vector2(area.x / 2.0, origin_y + viz_h)
 	var center_y: float = origin_y + viz_h * 0.5
+	var pivot: Vector2 = Vector2(area.x / 2.0, center_y)
 	for i in bars:
-		var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i) / float(bars))
-		var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i + 1) / float(bars))
-		var mag: float = spectrum.get_magnitude_for_frequency_range(f0, f1).length()
+		var mag: float = _band_magnitude(spectrum, i, bars, frequency_shift)
 		var t: float = float(i) / float(max(bars - 1, 1))
 		var strength: float = lerp(low_strength, high_strength, t)
 		var bar_h: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
@@ -41,7 +59,7 @@ static func draw_line_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnal
 			_draw_transformed_poly(canvas, poly, xf, ray_color)
 
 #=============================================================================#
-static func draw_circle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnalyzerInstance, area: Vector2, bars: int, line_width: float = 3.0, base_radius: float = 0.0, low_strength: float = 1.0, high_strength: float = 1.0, rotation_angle: float = 0.0, ray_color: Color = Color.WHITE, corner_radius: float = 0.0, round_top_only: bool = true, mirrored: bool = false) -> void:
+static func draw_circle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnalyzerInstance, area: Vector2, bars: int, line_width: float = 3.0, base_radius: float = 0.0, low_strength: float = 1.0, high_strength: float = 1.0, rotation_angle: float = 0.0, ray_color: Color = Color.WHITE, corner_radius: float = 0.0, round_top_only: bool = true, mirrored: bool = false, frequency_shift: float = 0.0) -> void:
 	bars = max(bars, 1)
 	var center: Vector2 = area / 2.0
 	var w: float = line_width
@@ -49,21 +67,21 @@ static func draw_circle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAn
 	if mirrored:
 		var half_bars: int = max(int(bars / 2.0), 1)
 		for i in half_bars:
-			var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i) / float(half_bars))
-			var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i + 1) / float(half_bars))
-			var mag: float = spectrum.get_magnitude_for_frequency_range(f0, f1).length()
+			var mag: float = _band_magnitude(spectrum, i, half_bars, frequency_shift)
 			var t: float = float(i) / float(max(half_bars - 1, 1))
 			var strength: float = lerp(low_strength, high_strength, t)
 			var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
 			var frac: float = (float(i) + 0.5) / float(half_bars)
-			var angle_right: float = -PI * 0.5 + frac * PI + rotation_angle
+			var angle_right_local: float = -PI * 0.5 + frac * PI
+			var angle_left_local: float = PI - angle_right_local
+			var angle_right: float = angle_right_local + rotation_angle
+			var angle_left: float = angle_left_local + rotation_angle
 			var dir_right: Vector2 = Vector2(cos(angle_right), sin(angle_right))
 			var inner_r: Vector2 = center + dir_right * base_radius
 			var rect_r := Rect2(Vector2(0.0, -w * 0.5), Vector2(bar_len, w))
 			var poly_r := _rounded_rect_polygon(rect_r, r, false, round_top_only)
 			var xf_r := Transform2D(angle_right, inner_r)
 			_draw_transformed_poly(canvas, poly_r, xf_r, ray_color)
-			var angle_left: float = PI - angle_right
 			var dir_left: Vector2 = Vector2(cos(angle_left), sin(angle_left))
 			var inner_l: Vector2 = center + dir_left * base_radius
 			var rect_l := Rect2(Vector2(0.0, -w * 0.5), Vector2(bar_len, w))
@@ -72,9 +90,7 @@ static func draw_circle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAn
 			_draw_transformed_poly(canvas, poly_l, xf_l, ray_color)
 		return
 	for i in bars:
-		var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i) / float(bars))
-		var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i + 1) / float(bars))
-		var mag: float = spectrum.get_magnitude_for_frequency_range(f0, f1).length()
+		var mag: float = _band_magnitude(spectrum, i, bars, frequency_shift)
 		var t: float = float(i) / float(max(bars - 1, 1))
 		var strength: float = lerp(low_strength, high_strength, t)
 		var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
@@ -87,7 +103,7 @@ static func draw_circle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAn
 		_draw_transformed_poly(canvas, poly, xf, ray_color)
 
 #=============================================================================#
-static func draw_square_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnalyzerInstance, area: Vector2, bars: int, line_width: float = 3.0, base_radius: float = 0.0, low_strength: float = 1.0, high_strength: float = 1.0, rotation_angle: float = 0.0, ray_color: Color = Color.WHITE, corner_radius: float = 0.0, round_top_only: bool = true, mirrored: bool = false) -> void:
+static func draw_square_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnalyzerInstance, area: Vector2, bars: int, line_width: float = 3.0, base_radius: float = 0.0, low_strength: float = 1.0, high_strength: float = 1.0, rotation_angle: float = 0.0, ray_color: Color = Color.WHITE, corner_radius: float = 0.0, round_top_only: bool = true, mirrored: bool = false, frequency_shift: float = 0.0) -> void:
 	bars = max(bars, 1)
 	var center: Vector2 = area / 2.0
 	var half: float = max(base_radius, 1.0)
@@ -97,9 +113,7 @@ static func draw_square_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAn
 	if mirrored:
 		var half_bars: int = max(int(bars / 2.0), 1)
 		for i in half_bars:
-			var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i) / float(half_bars))
-			var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i + 1) / float(half_bars))
-			var mag: float = spectrum.get_magnitude_for_frequency_range(f0, f1).length()
+			var mag: float = _band_magnitude(spectrum, i, half_bars, frequency_shift)
 			var t: float = float(i) / float(max(half_bars - 1, 1))
 			var strength: float = lerp(low_strength, high_strength, t)
 			var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
@@ -111,9 +125,7 @@ static func draw_square_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAn
 			_draw_ray(canvas, center, rot, p_right, n_right, bar_len, w, r, round_top_only, ray_color)
 			_draw_ray(canvas, center, rot, p_left, n_left, bar_len, w, r, round_top_only, ray_color)
 		for i in half_bars:
-			var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i) / float(half_bars))
-			var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i + 1) / float(half_bars))
-			var mag: float = spectrum.get_magnitude_for_frequency_range(f0, f1).length()
+			var mag: float = _band_magnitude(spectrum, i, half_bars, frequency_shift)
 			var t: float = float(i) / float(max(half_bars - 1, 1))
 			var strength: float = lerp(low_strength, high_strength, t)
 			var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
@@ -127,9 +139,7 @@ static func draw_square_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAn
 		return
 	var total_len: float = half * 8.0
 	for i in bars:
-		var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i) / float(bars))
-		var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i + 1) / float(bars))
-		var mag: float = spectrum.get_magnitude_for_frequency_range(f0, f1).length()
+		var mag: float = _band_magnitude(spectrum, i, bars, frequency_shift)
 		var t: float = float(i) / float(max(bars - 1, 1))
 		var strength: float = lerp(low_strength, high_strength, t)
 		var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
@@ -152,7 +162,7 @@ static func draw_square_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAn
 		_draw_ray(canvas, center, rot, p, normal, bar_len, w, r, round_top_only, ray_color)
 
 #=============================================================================#
-static func draw_triangle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnalyzerInstance, area: Vector2, bars: int, line_width: float = 3.0, base_radius: float = 0.0, low_strength: float = 1.0, high_strength: float = 1.0, rotation_angle: float = 0.0, ray_color: Color = Color.WHITE, corner_radius: float = 0.0, round_top_only: bool = true, mirrored: bool = false) -> void:
+static func draw_triangle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnalyzerInstance, area: Vector2, bars: int, line_width: float = 3.0, base_radius: float = 0.0, low_strength: float = 1.0, high_strength: float = 1.0, rotation_angle: float = 0.0, ray_color: Color = Color.WHITE, corner_radius: float = 0.0, round_top_only: bool = true, mirrored: bool = false, frequency_shift: float = 0.0) -> void:
 	bars = max(bars, 1)
 	var center: Vector2 = area / 2.0
 	var half: float = max(base_radius, 1.0)
@@ -168,9 +178,7 @@ static func draw_triangle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrum
 	if mirrored:
 		var half_bars: int = max(int(bars / 2.0), 1)
 		for i in half_bars:
-			var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i) / float(half_bars))
-			var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i + 1) / float(half_bars))
-			var mag: float = spectrum.get_magnitude_for_frequency_range(f0, f1).length()
+			var mag: float = _band_magnitude(spectrum, i, half_bars, frequency_shift)
 			var t: float = float(i) / float(max(half_bars - 1, 1))
 			var strength: float = lerp(low_strength, high_strength, t)
 			var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
@@ -194,9 +202,7 @@ static func draw_triangle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrum
 			_draw_ray(canvas, center, rot, p_l, n_l, bar_len, w, r, round_top_only, ray_color)
 		return
 	for i in bars:
-		var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i) / float(bars))
-		var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, float(i + 1) / float(bars))
-		var mag: float = spectrum.get_magnitude_for_frequency_range(f0, f1).length()
+		var mag: float = _band_magnitude(spectrum, i, bars, frequency_shift)
 		var t: float = float(i) / float(max(bars - 1, 1))
 		var strength: float = lerp(low_strength, high_strength, t)
 		var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)

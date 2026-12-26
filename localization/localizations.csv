@@ -43,6 +43,7 @@ loc_sett_pass_XCoordinate,X Координата,X coordinate
 loc_sett_pass_YCoordinate,Y Координата,Y coordinate
 loc_sett_pass_VisualizerRotation,Вращение,Rotation
 loc_sett_pass_VisualizerSelect,Выбор визуализации,Visualizer selection
+loc_sett_pass_Mirrored,Зеркальность,Mirroring
 loc_sett_pass_vs_Line,Линия,Line
 loc_sett_pass_vs_Circle,Круг,Circle
 loc_sett_pass_vs_Square,Квадрат,Square
@@ -54,12 +55,11 @@ loc_sett_rsb_RaysWidth,Ширина лучей,Ray width
 loc_sett_rsb_RaysNumber,Количество лучей,Ray count
 loc_sett_rsb_LowFrequencies,Низкие частоты,Low frequencies
 loc_sett_rsb_HighFrequencies,Высокие частоты,High frequencies
+loc_sett_rsb_ShiftFrequencies,Смещение частот,Frequency shift
 loc_sett_rsb_Smoothing,Скругление лучей,Ray rounding
 loc_sett_rsb_TipSmoothing,Полное скругление лучей,Full ray rounding
 loc_sett_ColorSettingsButtons,Настройки цвета,Color settings
 loc_sett_csb_ColorRay,Цвет лучей,Ray color
 loc_sett_csb_ColorBg,Цвет фона,Background color
-loc_,,
-loc_,,
 loc_,,
 loc_,,

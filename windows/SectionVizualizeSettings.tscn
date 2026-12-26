@@ -165,6 +165,7 @@ layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
 [node name="PositionAndShapeSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=1487660540]
+visible = false
 layout_mode = 2
 
 [node name="VisualizerCoordinates" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=341505291]
@@ -348,11 +349,13 @@ script = ExtResource("13_xarjk")
 
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/Mirrored" unique_id=1570642835]
 layout_mode = 2
-text = "Зеркальность"
+text = "loc_sett_pass_Mirrored"
 
 [node name="CheckButton" type="CheckButton" parent="VBoxContainer/PositionAndShapeSettings/Mirrored" unique_id=119949315]
 layout_mode = 2
 size_flags_horizontal = 4
+focus_mode = 0
+theme = ExtResource("4_xi3ej")
 
 [node name="Line6" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=961207310]
 layout_mode = 2
@@ -392,7 +395,6 @@ layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
 [node name="RaySettings" type="VBoxContainer" parent="VBoxContainer" unique_id=709565804]
-visible = false
 layout_mode = 2
 
 [node name="RaysWidth" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=2108846057]
@@ -477,6 +479,21 @@ focus_mode = 0
 theme = ExtResource("4_xi3ej")
 max_value = 50.0
 value = 5.0
+scrollable = false
+
+[node name="ShiftFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RayStrength" unique_id=941657921]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RayStrength/ShiftFrequencies" unique_id=1925667627]
+layout_mode = 2
+text = "loc_sett_rsb_ShiftFrequencies"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RayStrength/ShiftFrequencies" unique_id=1046099994]
+custom_minimum_size = Vector2(350, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme = ExtResource("4_xi3ej")
 scrollable = false
 
 [node name="Line3" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=1123006470]
