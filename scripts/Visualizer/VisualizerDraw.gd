@@ -15,17 +15,9 @@ static func _band_magnitude(spectrum: AudioEffectSpectrumAnalyzerInstance, i: in
 	var f1_frac: float = float(i + 1) / float(bars) + shift_octaves / log_range
 	var f0: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, fposmod(f0_frac, 1.0))
 	var f1: float = FREQ_MIN * pow(FREQ_MAX / FREQ_MIN, fposmod(f1_frac, 1.0))
-	if f1 >= f0:
-		return spectrum.get_magnitude_for_frequency_range(f0, f1).length()
-	var log_f0: float = log(f0)
-	var log_f1: float = log(f1)
-	var log_max: float = log(FREQ_MAX)
-	var log_min: float = log(FREQ_MIN)
-	var part1_frac: float = (log_max - log_f0) / (log_max - log_min)
-	var part2_frac: float = (log_f1 - log_min) / (log_max - log_min)
-	var m1: float = spectrum.get_magnitude_for_frequency_range(f0, FREQ_MAX).length()
-	var m2: float = spectrum.get_magnitude_for_frequency_range(FREQ_MIN, f1).length()
-	return m1 * part1_frac + m2 * part2_frac
+	if f1 < f0:
+		return spectrum.get_magnitude_for_frequency_range(f0, FREQ_MAX).length()
+	return spectrum.get_magnitude_for_frequency_range(f0, f1).length()
 
 #=============================================================================#
 static func draw_line_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnalyzerInstance, area: Vector2, bars: int, line_width: float = 3.0, low_strength: float = 1.0, high_strength: float = 1.0, rotation_angle: float = 0.0, ray_color: Color = Color.WHITE, corner_radius: float = 0.0, round_top_only: bool = true, mirrored: bool = false, frequency_shift: float = 0.0) -> void:
@@ -48,9 +40,19 @@ static func draw_line_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAnal
 		var xf := Transform2D(rotation_angle, pivot) * Transform2D(0.0, -pivot)
 		if mirrored:
 			var rect_top := Rect2(Vector2(x, center_y - bar_h), Vector2(w, bar_h))
-			var rect_bottom := Rect2(Vector2(x, center_y), Vector2(w, bar_h))
-			var poly_top := _rounded_rect_polygon(rect_top, r, true, true)
-			var poly_bottom := _rounded_rect_polygon(rect_bottom, r, true, round_top_only)
+			var poly_top: PackedVector2Array
+			var poly_bottom: PackedVector2Array
+			if round_top_only:
+				poly_top = _rounded_rect_polygon(rect_top, r, true, true)
+				var rect_bottom := Rect2(Vector2(x, center_y), Vector2(w, bar_h))
+				poly_bottom = _rounded_rect_polygon(rect_bottom, r, true, true)
+				var mid_y: float = center_y + bar_h * 0.5
+				for j in poly_bottom.size():
+					poly_bottom[j] = Vector2(poly_bottom[j].x, 2.0 * mid_y - poly_bottom[j].y)
+			else:
+				poly_top = _rounded_rect_polygon(rect_top, r, true, false)
+				var rect_bottom := Rect2(Vector2(x, center_y), Vector2(w, bar_h))
+				poly_bottom = _rounded_rect_polygon(rect_bottom, r, true, false)
 			_draw_transformed_poly(canvas, poly_top, xf, ray_color)
 			_draw_transformed_poly(canvas, poly_bottom, xf, ray_color)
 		else:
@@ -244,10 +246,12 @@ static func _rounded_rect_polygon(rect: Rect2, radius: float, is_line_mode: bool
 		points.append(Vector2(x1, y1))
 		points.append(Vector2(x0, y1))
 		return points
+
 	var add_arc := func(center: Vector2, a0: float, a1: float) -> void:
 		for k in range(CORNER_SEGMENTS + 1):
 			var ang: float = lerp(a0, a1, float(k) / float(CORNER_SEGMENTS))
 			points.append(center + Vector2(cos(ang), sin(ang)) * r)
+
 	if is_line_mode:
 		add_arc.call(Vector2(x0 + r, y0 + r), PI, PI * 1.5)
 		add_arc.call(Vector2(x1 - r, y0 + r), PI * 1.5, TAU)

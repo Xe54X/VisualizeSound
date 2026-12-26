@@ -395,6 +395,7 @@ layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
 [node name="RaySettings" type="VBoxContainer" parent="VBoxContainer" unique_id=709565804]
+visible = false
 layout_mode = 2
 
 [node name="RaysWidth" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=2108846057]
