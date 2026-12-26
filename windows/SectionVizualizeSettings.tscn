@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://8m0dpynlxloq" path="res://scripts/Settings/RaySettings/RaySettingsButtons.gd" id="11_n1ago"]
 [ext_resource type="Script" uid="uid://cwke16fgn4kcq" path="res://scripts/Settings/RaySettings/RaysWidth.gd" id="12_gimmm"]
 [ext_resource type="Script" uid="uid://bleu3e4rkdor2" path="res://scripts/Settings/RaySettings/RaysNumber.gd" id="13_qllji"]
+[ext_resource type="Script" uid="uid://ccv0fxf3oja1j" path="res://scripts/Settings/PositionAndShapeSettings/Mirrored.gd" id="13_xarjk"]
 [ext_resource type="Script" uid="uid://bygmpfud75fpm" path="res://scripts/Settings/RaySettings/RayStrength.gd" id="14_c7pab"]
 [ext_resource type="Script" uid="uid://br4fmgg3nlsf4" path="res://scripts/Settings/RaySettings/RaySmoothing.gd" id="15_vpvlr"]
 [ext_resource type="Script" uid="uid://bwhnrglvwi003" path="res://scripts/Settings/ColorSettings/ColorSettingsButtons.gd" id="16_whpas"]
@@ -164,7 +165,6 @@ layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
 [node name="PositionAndShapeSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=1487660540]
-visible = false
 layout_mode = 2
 
 [node name="VisualizerCoordinates" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=341505291]
@@ -339,6 +339,22 @@ value = 150.0
 scrollable = false
 
 [node name="Line5" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=667128628]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="Mirrored" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=978048997]
+layout_mode = 2
+script = ExtResource("13_xarjk")
+
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/Mirrored" unique_id=1570642835]
+layout_mode = 2
+text = "Зеркальность"
+
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer/PositionAndShapeSettings/Mirrored" unique_id=119949315]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Line6" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=961207310]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 

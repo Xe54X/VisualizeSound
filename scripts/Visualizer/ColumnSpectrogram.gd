@@ -55,6 +55,11 @@ var round_top_only: bool = true:
 		round_top_only = value
 		queue_redraw()
 
+var mirrored: bool = false:
+	set(value):
+		mirrored = value
+		queue_redraw()
+
 #=============================================================================#
 func _ready() -> void:
 	call_deferred("_init_spectrum")
@@ -106,12 +111,12 @@ func _draw() -> void:
 		return
 	match mode:
 		Mode.LINE:
-			VisualizerDraw.draw_line_mode(self, spectrum, size, number_of_lines, line_width, low_strength, high_strength, rotation_angle, ray_color, corner_radius, round_top_only)
+			VisualizerDraw.draw_line_mode(self, spectrum, size, number_of_lines, line_width, low_strength, high_strength, rotation_angle, ray_color, corner_radius, round_top_only, mirrored)
 		Mode.CIRCLE:
-			VisualizerDraw.draw_circle_mode(self, spectrum, size, number_of_lines, line_width, circle_radius, low_strength, high_strength, rotation_angle, ray_color, corner_radius, round_top_only)
+			VisualizerDraw.draw_circle_mode(self, spectrum, size, number_of_lines, line_width, circle_radius, low_strength, high_strength, rotation_angle, ray_color, corner_radius, round_top_only, mirrored)
 		Mode.SQUARE:
-			VisualizerDraw.draw_square_mode(self, spectrum, size, number_of_lines, line_width, circle_radius, low_strength, high_strength, rotation_angle, ray_color, corner_radius, round_top_only)
+			VisualizerDraw.draw_square_mode(self, spectrum, size, number_of_lines, line_width, circle_radius, low_strength, high_strength, rotation_angle, ray_color, corner_radius, round_top_only, mirrored)
 		Mode.TRIANGLE:
-			VisualizerDraw.draw_triangle_mode(self, spectrum, size, number_of_lines, line_width, circle_radius, low_strength, high_strength, rotation_angle, ray_color, corner_radius, round_top_only)
+			VisualizerDraw.draw_triangle_mode(self, spectrum, size, number_of_lines, line_width, circle_radius, low_strength, high_strength, rotation_angle, ray_color, corner_radius, round_top_only, mirrored)
 
 #=============================================================================#
