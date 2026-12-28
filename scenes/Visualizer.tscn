@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://okquelnjn4uf" path="res://windows/SectionLanguage.tscn" id="5_ifs0x"]
 [ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Line.tres" id="5_s5x80"]
 [ext_resource type="Theme" uid="uid://cpkowiegsfox" path="res://theme/Panel/Visualizer.tres" id="5_t3tqm"]
+[ext_resource type="Theme" uid="uid://cesdfedufqny" path="res://theme/Buttons/CloseButton.tres" id="6_hdpfn"]
 [ext_resource type="PackedScene" uid="uid://b2qhv3jys6u2t" path="res://windows/SectionSample.tscn" id="6_njtmi"]
 [ext_resource type="Theme" uid="uid://dthfyp6250unn" path="res://theme/Panel/AudioPlayer.tres" id="7_b6uha"]
 [ext_resource type="PackedScene" uid="uid://dqiqntgwnnc4d" path="res://windows/SectionUpdates.tscn" id="7_s5x80"]
@@ -94,7 +95,7 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="Title" type="Panel" parent="HBoxContainer/Settings/VBoxContainer" unique_id=1641998409]
-custom_minimum_size = Vector2(0, 34)
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 theme = SubResource("Theme_k3m3l")
 script = ExtResource("3_njtmi")
@@ -124,6 +125,7 @@ theme_override_constants/separation = 0
 [node name="Visualize" type="Button" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=1344815077]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+size_flags_vertical = 4
 focus_mode = 0
 theme = ExtResource("4_s5x80")
 text = "loc_sect_Visualize"
@@ -136,6 +138,7 @@ theme_override_styles/separator = SubResource("StyleBoxLine_s5x80")
 [node name="Language" type="Button" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=717788593]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+size_flags_vertical = 4
 focus_mode = 0
 theme = ExtResource("4_s5x80")
 text = "loc_sect_Language"
@@ -161,6 +164,7 @@ theme_override_styles/separator = SubResource("StyleBoxLine_s5x80")
 [node name="Updates" type="Button" parent="HBoxContainer/Settings/VBoxContainer/Title/HBoxContainer/ScrollContainer/Buttons" unique_id=591682543]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+size_flags_vertical = 4
 focus_mode = 0
 theme = ExtResource("4_s5x80")
 text = "loc_sect_Update"
@@ -180,9 +184,10 @@ z_index = 1
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 8
+size_flags_vertical = 4
 focus_mode = 0
-theme = ExtResource("4_njtmi")
-text = "❌"
+theme = ExtResource("6_hdpfn")
+text = "X"
 
 [node name="Line" type="HSeparator" parent="HBoxContainer/Settings/VBoxContainer" unique_id=1167033538]
 layout_mode = 2

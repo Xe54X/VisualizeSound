@@ -35,11 +35,18 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 5
 
-[node name="AudioSettingsButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=520951166]
+[node name="Line" type="HSeparator" parent="VBoxContainer" unique_id=927840163]
+layout_mode = 2
+theme = ExtResource("2_xi3ej")
+
+[node name="AudioSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=522018622]
+layout_mode = 2
+
+[node name="AudioSettingsButtons" type="HBoxContainer" parent="VBoxContainer/AudioSettings" unique_id=520951166]
 layout_mode = 2
 script = ExtResource("1_ecoyw")
 
-[node name="Closed" type="Button" parent="VBoxContainer/AudioSettingsButtons" unique_id=1191025466]
+[node name="Closed" type="Button" parent="VBoxContainer/AudioSettings/AudioSettingsButtons" unique_id=1191025466]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -47,7 +54,7 @@ focus_mode = 0
 theme = ExtResource("2_sxx83")
 text = "▶"
 
-[node name="Open" type="Button" parent="VBoxContainer/AudioSettingsButtons" unique_id=1588037778]
+[node name="Open" type="Button" parent="VBoxContainer/AudioSettings/AudioSettingsButtons" unique_id=1588037778]
 visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -56,7 +63,7 @@ focus_mode = 0
 theme = ExtResource("2_sxx83")
 text = "▼"
 
-[node name="Label" type="Label" parent="VBoxContainer/AudioSettingsButtons" unique_id=1155171432]
+[node name="Label" type="Label" parent="VBoxContainer/AudioSettings/AudioSettingsButtons" unique_id=1155171432]
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
@@ -64,19 +71,19 @@ text = "loc_sett_AudioSettings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Line" type="HSeparator" parent="VBoxContainer" unique_id=882604819]
+[node name="Line2" type="HSeparator" parent="VBoxContainer/AudioSettings" unique_id=882604819]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="AudioSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=952751374]
+[node name="AudioSettings" type="VBoxContainer" parent="VBoxContainer/AudioSettings" unique_id=952751374]
 visible = false
 layout_mode = 2
 
-[node name="SelectingAudioCapture" type="VBoxContainer" parent="VBoxContainer/AudioSettings" unique_id=1804154965]
+[node name="SelectingAudioCapture" type="VBoxContainer" parent="VBoxContainer/AudioSettings/AudioSettings" unique_id=1804154965]
 layout_mode = 2
 script = ExtResource("3_sxx83")
 
-[node name="Label" type="Label" parent="VBoxContainer/AudioSettings/SelectingAudioCapture" unique_id=2000327401]
+[node name="Label" type="Label" parent="VBoxContainer/AudioSettings/AudioSettings/SelectingAudioCapture" unique_id=2000327401]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_vertical = 1
@@ -84,42 +91,42 @@ text = "loc_sett_as_SelectingAudioCapture"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/AudioSettings/SelectingAudioCapture" unique_id=1404657277]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/AudioSettings/AudioSettings/SelectingAudioCapture" unique_id=1404657277]
 layout_mode = 2
 theme_override_constants/separation = 5
 alignment = 1
 
-[node name="Integral" type="Button" parent="VBoxContainer/AudioSettings/SelectingAudioCapture/HBoxContainer" unique_id=263792763]
+[node name="Integral" type="Button" parent="VBoxContainer/AudioSettings/AudioSettings/SelectingAudioCapture/HBoxContainer" unique_id=263792763]
 custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 text = "loc_sett_as_sac_Integral"
 
-[node name="External" type="Button" parent="VBoxContainer/AudioSettings/SelectingAudioCapture/HBoxContainer" unique_id=819895421]
+[node name="External" type="Button" parent="VBoxContainer/AudioSettings/AudioSettings/SelectingAudioCapture/HBoxContainer" unique_id=819895421]
 custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 text = "loc_sett_as_sac_External"
 
-[node name="Line" type="HSeparator" parent="VBoxContainer/AudioSettings" unique_id=993419658]
+[node name="Line" type="HSeparator" parent="VBoxContainer/AudioSettings/AudioSettings" unique_id=993419658]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="AudioSelect" type="VBoxContainer" parent="VBoxContainer/AudioSettings" unique_id=379957178]
+[node name="AudioSelect" type="VBoxContainer" parent="VBoxContainer/AudioSettings/AudioSettings" unique_id=379957178]
 layout_mode = 2
 alignment = 1
 script = ExtResource("4_xarjk")
 
-[node name="Label" type="Label" parent="VBoxContainer/AudioSettings/AudioSelect" unique_id=1578767393]
+[node name="Label" type="Label" parent="VBoxContainer/AudioSettings/AudioSettings/AudioSelect" unique_id=1578767393]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "loc_sett_as_sac_AudioSelect"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Select" type="Button" parent="VBoxContainer/AudioSettings/AudioSelect" unique_id=586319405]
+[node name="Select" type="Button" parent="VBoxContainer/AudioSettings/AudioSettings/AudioSelect" unique_id=586319405]
 custom_minimum_size = Vector2(305, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -127,15 +134,18 @@ focus_mode = 0
 theme = ExtResource("4_xi3ej")
 text = "loc_sett_as_sac_Select"
 
-[node name="Line2" type="HSeparator" parent="VBoxContainer/AudioSettings" unique_id=127677167]
+[node name="Line2" type="HSeparator" parent="VBoxContainer/AudioSettings/AudioSettings" unique_id=127677167]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="PositionAndShapeSettingsButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=727714935]
+[node name="PositionAndShapeSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=758736501]
+layout_mode = 2
+
+[node name="PositionAndShapeSettingsButtons" type="HBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=727714935]
 layout_mode = 2
 script = ExtResource("5_vjusg")
 
-[node name="Closed" type="Button" parent="VBoxContainer/PositionAndShapeSettingsButtons" unique_id=764490440]
+[node name="Closed" type="Button" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettingsButtons" unique_id=764490440]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -143,7 +153,7 @@ focus_mode = 0
 theme = ExtResource("2_sxx83")
 text = "▶"
 
-[node name="Open" type="Button" parent="VBoxContainer/PositionAndShapeSettingsButtons" unique_id=1300728670]
+[node name="Open" type="Button" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettingsButtons" unique_id=1300728670]
 visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -152,7 +162,7 @@ focus_mode = 0
 theme = ExtResource("2_sxx83")
 text = "▼"
 
-[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettingsButtons" unique_id=271357140]
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettingsButtons" unique_id=271357140]
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
@@ -160,30 +170,30 @@ text = "loc_sett_PositionAndShapeSettings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Line2" type="HSeparator" parent="VBoxContainer" unique_id=1387417544]
+[node name="Line3" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=1387417544]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="PositionAndShapeSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=1487660540]
+[node name="PositionAndShapeSettings" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=1487660540]
 visible = false
 layout_mode = 2
 
-[node name="VisualizerCoordinates" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=341505291]
+[node name="VisualizerCoordinates" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=341505291]
 layout_mode = 2
 script = ExtResource("6_5qba5")
 
-[node name="XCoordinate" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates" unique_id=872034147]
+[node name="XCoordinate" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates" unique_id=872034147]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=1645904475]
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=1645904475]
 layout_mode = 2
 size_flags_vertical = 1
 text = "loc_sett_pass_XCoordinate"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=2074928647]
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=2074928647]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -195,18 +205,18 @@ step = 10.0
 value = 1000.0
 scrollable = false
 
-[node name="YCoordinate" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates" unique_id=1801308040]
+[node name="YCoordinate" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates" unique_id=1801308040]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=18113072]
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=18113072]
 layout_mode = 2
 size_flags_vertical = 1
 text = "loc_sett_pass_YCoordinate"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=1763929164]
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=1763929164]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -218,21 +228,21 @@ step = 10.0
 value = 1000.0
 scrollable = false
 
-[node name="Line" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=209615703]
+[node name="Line" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=209615703]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="VisualizerRotation" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=794523888]
+[node name="VisualizerRotation" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=794523888]
 layout_mode = 2
 script = ExtResource("7_nteha")
 
-[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerRotation" unique_id=1719870435]
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerRotation" unique_id=1719870435]
 layout_mode = 2
 size_flags_vertical = 1
 text = "loc_sett_pass_VisualizerRotation"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerRotation" unique_id=898284178]
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerRotation" unique_id=898284178]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -243,67 +253,67 @@ max_value = 360.0
 value = 180.0
 scrollable = false
 
-[node name="Line2" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=1879357400]
+[node name="Line2" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=1879357400]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="VisualizerSelect" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=637044190]
+[node name="VisualizerSelect" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=637044190]
 layout_mode = 2
 alignment = 1
 script = ExtResource("8_ujcv4")
 
-[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect" unique_id=1934388378]
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSelect" unique_id=1934388378]
 layout_mode = 2
 text = "loc_sett_pass_VisualizerSelect"
 
-[node name="Buttons" type="GridContainer" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect" unique_id=230563797]
+[node name="Buttons" type="GridContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSelect" unique_id=230563797]
 layout_mode = 2
 size_flags_horizontal = 4
 columns = 2
 
-[node name="Line" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1283313149]
+[node name="Line" type="Button" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1283313149]
 custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 text = "loc_sett_pass_vs_Line"
 
-[node name="Circle" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=681062072]
+[node name="Circle" type="Button" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=681062072]
 custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 text = "loc_sett_pass_vs_Circle"
 
-[node name="Square" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1527743492]
+[node name="Square" type="Button" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1527743492]
 custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 text = "loc_sett_pass_vs_Square"
 
-[node name="Triangle" type="Button" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1273866863]
+[node name="Triangle" type="Button" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSelect/Buttons" unique_id=1273866863]
 custom_minimum_size = Vector2(150, 32)
 layout_mode = 2
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 text = "loc_sett_pass_vs_Triangle"
 
-[node name="Line3" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=14200060]
+[node name="Line3" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=14200060]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="VisualizerSize" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=578132503]
+[node name="VisualizerSize" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=578132503]
 layout_mode = 2
 script = ExtResource("9_rytb6")
 
-[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSize" unique_id=2058036846]
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSize" unique_id=2058036846]
 layout_mode = 2
 size_flags_vertical = 1
 text = "loc_sett_pass_VisualizerSize"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/VisualizerSize" unique_id=334185892]
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSize" unique_id=334185892]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -315,19 +325,19 @@ step = 10.0
 value = 250.0
 scrollable = false
 
-[node name="Line4" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=1364971980]
+[node name="Line4" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=1364971980]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="ShapeRadius" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=1876336651]
+[node name="ShapeRadius" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=1876336651]
 layout_mode = 2
 script = ExtResource("10_gci42")
 
-[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/ShapeRadius" unique_id=1122580452]
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/ShapeRadius" unique_id=1122580452]
 layout_mode = 2
 text = "loc_sett_pass_ShapeRadius"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/ShapeRadius" unique_id=2058449893]
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/ShapeRadius" unique_id=2058449893]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -339,33 +349,36 @@ step = 10.0
 value = 150.0
 scrollable = false
 
-[node name="Line5" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=667128628]
+[node name="Line5" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=667128628]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="Mirrored" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=978048997]
+[node name="Mirrored" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=978048997]
 layout_mode = 2
 script = ExtResource("13_xarjk")
 
-[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/Mirrored" unique_id=1570642835]
+[node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/Mirrored" unique_id=1570642835]
 layout_mode = 2
 text = "loc_sett_pass_Mirrored"
 
-[node name="CheckButton" type="CheckButton" parent="VBoxContainer/PositionAndShapeSettings/Mirrored" unique_id=119949315]
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/Mirrored" unique_id=119949315]
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 
-[node name="Line6" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings" unique_id=961207310]
+[node name="Line6" type="HSeparator" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=961207310]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="RaySettingsButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=888570922]
+[node name="RaySettings" type="VBoxContainer" parent="VBoxContainer" unique_id=664438861]
+layout_mode = 2
+
+[node name="RaySettingsButtons" type="HBoxContainer" parent="VBoxContainer/RaySettings" unique_id=888570922]
 layout_mode = 2
 script = ExtResource("11_n1ago")
 
-[node name="Closed" type="Button" parent="VBoxContainer/RaySettingsButtons" unique_id=1633025362]
+[node name="Closed" type="Button" parent="VBoxContainer/RaySettings/RaySettingsButtons" unique_id=1633025362]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -373,7 +386,7 @@ focus_mode = 0
 theme = ExtResource("2_sxx83")
 text = "▶"
 
-[node name="Open" type="Button" parent="VBoxContainer/RaySettingsButtons" unique_id=50255885]
+[node name="Open" type="Button" parent="VBoxContainer/RaySettings/RaySettingsButtons" unique_id=50255885]
 visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -382,7 +395,7 @@ focus_mode = 0
 theme = ExtResource("2_sxx83")
 text = "▼"
 
-[node name="Label" type="Label" parent="VBoxContainer/RaySettingsButtons" unique_id=1832321350]
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettingsButtons" unique_id=1832321350]
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
@@ -390,23 +403,22 @@ text = "loc_sett_RaySettingsButtons"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Line3" type="HSeparator" parent="VBoxContainer" unique_id=1314564101]
+[node name="Line4" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=1314564101]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="RaySettings" type="VBoxContainer" parent="VBoxContainer" unique_id=709565804]
-visible = false
+[node name="RaySettings" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=709565804]
 layout_mode = 2
 
-[node name="RaysWidth" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=2108846057]
+[node name="RaysWidth" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings" unique_id=2108846057]
 layout_mode = 2
 script = ExtResource("12_gimmm")
 
-[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaysWidth" unique_id=1507429614]
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RaysWidth" unique_id=1507429614]
 layout_mode = 2
 text = "loc_sett_rsb_RaysWidth"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaysWidth" unique_id=1745655644]
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaysWidth" unique_id=1745655644]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -417,19 +429,19 @@ step = 5.0
 value = 10.0
 scrollable = false
 
-[node name="Line" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=1507299797]
+[node name="Line" type="HSeparator" parent="VBoxContainer/RaySettings/RaySettings" unique_id=1507299797]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="RaysNumber" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=2063161956]
+[node name="RaysNumber" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings" unique_id=2063161956]
 layout_mode = 2
 script = ExtResource("13_qllji")
 
-[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaysNumber" unique_id=569372690]
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RaysNumber" unique_id=569372690]
 layout_mode = 2
 text = "loc_sett_rsb_RaysNumber"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaysNumber" unique_id=547850380]
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaysNumber" unique_id=547850380]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -440,22 +452,22 @@ step = 5.0
 value = 50.0
 scrollable = false
 
-[node name="Line2" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=972967599]
+[node name="Line2" type="HSeparator" parent="VBoxContainer/RaySettings/RaySettings" unique_id=972967599]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="RayStrength" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=1726966172]
+[node name="RayStrength" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings" unique_id=1726966172]
 layout_mode = 2
 script = ExtResource("14_c7pab")
 
-[node name="LowFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RayStrength" unique_id=1831540320]
+[node name="LowFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RayStrength" unique_id=1831540320]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RayStrength/LowFrequencies" unique_id=2051742454]
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/LowFrequencies" unique_id=2051742454]
 layout_mode = 2
 text = "loc_sett_rsb_LowFrequencies"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RayStrength/LowFrequencies" unique_id=1024642968]
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/LowFrequencies" unique_id=1024642968]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -465,14 +477,14 @@ max_value = 50.0
 value = 5.0
 scrollable = false
 
-[node name="HighFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RayStrength" unique_id=613634691]
+[node name="HighFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RayStrength" unique_id=613634691]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RayStrength/HighFrequencies" unique_id=1847868273]
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/HighFrequencies" unique_id=1847868273]
 layout_mode = 2
 text = "loc_sett_rsb_HighFrequencies"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RayStrength/HighFrequencies" unique_id=1731544318]
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/HighFrequencies" unique_id=1731544318]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -482,14 +494,28 @@ max_value = 50.0
 value = 5.0
 scrollable = false
 
-[node name="ShiftFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RayStrength" unique_id=941657921]
+[node name="ShiftFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RayStrength" unique_id=941657921]
+visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RayStrength/ShiftFrequencies" unique_id=1925667627]
+[node name="ButtonShiftFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/ShiftFrequencies" unique_id=717325053]
 layout_mode = 2
-text = "loc_sett_rsb_ShiftFrequencies"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RayStrength/ShiftFrequencies" unique_id=1046099994]
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/ShiftFrequencies/ButtonShiftFrequencies" unique_id=1861334177]
+layout_mode = 2
+text = "Смещение частот"
+
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/ShiftFrequencies/ButtonShiftFrequencies" unique_id=221573658]
+layout_mode = 2
+
+[node name="ShiftFrequencies" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/ShiftFrequencies" unique_id=959660271]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/ShiftFrequencies/ShiftFrequencies" unique_id=1925667627]
+layout_mode = 2
+text = "Позиция частот"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/ShiftFrequencies/ShiftFrequencies" unique_id=1046099994]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -497,22 +523,22 @@ focus_mode = 0
 theme = ExtResource("4_xi3ej")
 scrollable = false
 
-[node name="Line3" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=1123006470]
+[node name="Line3" type="HSeparator" parent="VBoxContainer/RaySettings/RaySettings" unique_id=1123006470]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="RaySmoothing" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=1254835305]
+[node name="RaySmoothing" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings" unique_id=1254835305]
 layout_mode = 2
 script = ExtResource("15_vpvlr")
 
-[node name="Smoothing" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySmoothing" unique_id=217325090]
+[node name="Smoothing" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing" unique_id=217325090]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySmoothing/Smoothing" unique_id=1277898063]
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/Smoothing" unique_id=1277898063]
 layout_mode = 2
 text = "loc_sett_rsb_Smoothing"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySmoothing/Smoothing" unique_id=375171770]
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/Smoothing" unique_id=375171770]
 custom_minimum_size = Vector2(350, 32)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -521,28 +547,31 @@ theme = ExtResource("4_xi3ej")
 max_value = 5.0
 scrollable = false
 
-[node name="TipSmoothing" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySmoothing" unique_id=1539668541]
+[node name="TipSmoothing" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing" unique_id=1539668541]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySmoothing/TipSmoothing" unique_id=135257174]
+[node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/TipSmoothing" unique_id=135257174]
 layout_mode = 2
 text = "loc_sett_rsb_TipSmoothing"
 
-[node name="CheckButton" type="CheckButton" parent="VBoxContainer/RaySettings/RaySmoothing/TipSmoothing" unique_id=1476152969]
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/TipSmoothing" unique_id=1476152969]
 layout_mode = 2
 size_flags_horizontal = 6
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 
-[node name="Line4" type="HSeparator" parent="VBoxContainer/RaySettings" unique_id=146049204]
+[node name="Line4" type="HSeparator" parent="VBoxContainer/RaySettings/RaySettings" unique_id=146049204]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="ColorSettingsButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=2106530033]
+[node name="ColorSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=1393727512]
+layout_mode = 2
+
+[node name="ColorSettingsButtons" type="HBoxContainer" parent="VBoxContainer/ColorSettings" unique_id=2106530033]
 layout_mode = 2
 script = ExtResource("16_whpas")
 
-[node name="Closed" type="Button" parent="VBoxContainer/ColorSettingsButtons" unique_id=1092234120]
+[node name="Closed" type="Button" parent="VBoxContainer/ColorSettings/ColorSettingsButtons" unique_id=1092234120]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -550,7 +579,7 @@ focus_mode = 0
 theme = ExtResource("2_sxx83")
 text = "▶"
 
-[node name="Open" type="Button" parent="VBoxContainer/ColorSettingsButtons" unique_id=1793178397]
+[node name="Open" type="Button" parent="VBoxContainer/ColorSettings/ColorSettingsButtons" unique_id=1793178397]
 visible = false
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
@@ -559,7 +588,7 @@ focus_mode = 0
 theme = ExtResource("2_sxx83")
 text = "▼"
 
-[node name="Label" type="Label" parent="VBoxContainer/ColorSettingsButtons" unique_id=2074994030]
+[node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorSettingsButtons" unique_id=2074994030]
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
@@ -567,60 +596,58 @@ text = "loc_sett_ColorSettingsButtons"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Line4" type="HSeparator" parent="VBoxContainer" unique_id=589846240]
+[node name="Line5" type="HSeparator" parent="VBoxContainer/ColorSettings" unique_id=589846240]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="ColorSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=2094291562]
+[node name="ColorSettings" type="VBoxContainer" parent="VBoxContainer/ColorSettings" unique_id=2094291562]
 visible = false
 layout_mode = 2
 
-[node name="ColorRay" type="VBoxContainer" parent="VBoxContainer/ColorSettings" unique_id=365393203]
+[node name="ColorRay" type="VBoxContainer" parent="VBoxContainer/ColorSettings/ColorSettings" unique_id=365393203]
 layout_mode = 2
 script = ExtResource("17_uwe7l")
 
-[node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorRay" unique_id=1392895902]
+[node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorSettings/ColorRay" unique_id=1392895902]
 layout_mode = 2
 text = "loc_sett_csb_ColorRay"
 
-[node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorRay" unique_id=907778459]
+[node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorSettings/ColorRay" unique_id=907778459]
 layout_mode = 2
 size_flags_horizontal = 4
 focus_behavior_recursive = 1
 theme = ExtResource("4_xi3ej")
-edit_alpha = false
 edit_intensity = false
 sampler_visible = false
 color_modes_visible = false
 sliders_visible = false
 presets_visible = false
 
-[node name="Line" type="HSeparator" parent="VBoxContainer/ColorSettings" unique_id=1010872896]
+[node name="Line" type="HSeparator" parent="VBoxContainer/ColorSettings/ColorSettings" unique_id=1010872896]
 layout_mode = 2
 theme = ExtResource("4_xi3ej")
 
-[node name="ColorBg" type="VBoxContainer" parent="VBoxContainer/ColorSettings" unique_id=1013102859]
+[node name="ColorBg" type="VBoxContainer" parent="VBoxContainer/ColorSettings/ColorSettings" unique_id=1013102859]
 layout_mode = 2
 theme = ExtResource("4_xi3ej")
 script = ExtResource("18_vgtpg")
 
-[node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorBg" unique_id=1794077482]
+[node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorSettings/ColorBg" unique_id=1794077482]
 layout_mode = 2
 theme = ExtResource("4_xi3ej")
 text = "loc_sett_csb_ColorBg"
 
-[node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorBg" unique_id=466327029]
+[node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorSettings/ColorBg" unique_id=466327029]
 layout_mode = 2
 size_flags_horizontal = 4
 focus_behavior_recursive = 1
 theme = ExtResource("4_xi3ej")
-edit_alpha = false
 edit_intensity = false
 sampler_visible = false
 color_modes_visible = false
 sliders_visible = false
 presets_visible = false
 
-[node name="Line2" type="HSeparator" parent="VBoxContainer/ColorSettings" unique_id=24433888]
+[node name="Line2" type="HSeparator" parent="VBoxContainer/ColorSettings/ColorSettings" unique_id=24433888]
 layout_mode = 2
 theme = ExtResource("2_xi3ej")

@@ -3,7 +3,7 @@ extends VBoxContainer
 #=============================================================================#
 @onready var slider_smoothing: HSlider = $Smoothing/HSlider
 @onready var check_button_smoothing: CheckButton = $TipSmoothing/CheckButton
-@onready var visualizer: ColorRect = $"../../../../../../Visualizer/Visualizer/Visualizer"
+@onready var visualizer: ColorRect = $"../../../../../../../Visualizer/Visualizer/Visualizer"
 
 #=============================================================================#
 const CORNER_SCALE := 3.0

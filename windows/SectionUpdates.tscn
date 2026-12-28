@@ -15,6 +15,26 @@ grow_vertical = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="Version_02" type="VBoxContainer" parent="VBoxContainer" unique_id=614814401]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="VBoxContainer/Version_02" unique_id=1054116165]
+layout_mode = 2
+theme = ExtResource("1_y1mjm")
+text = "loc_upda_t_Update0.0.0.2"
+autowrap_mode = 2
+
+[node name="TextUpdate" type="Label" parent="VBoxContainer/Version_02" unique_id=893550964]
+layout_mode = 2
+theme = ExtResource("2_2gs5h")
+text = "loc_upda_Update0.0.0.2"
+autowrap_mode = 2
+
+[node name="Line2" type="HSeparator" parent="VBoxContainer" unique_id=2035947335]
+layout_mode = 2
+theme = ExtResource("1_ye1ry")
+
 [node name="Version_01" type="VBoxContainer" parent="VBoxContainer" unique_id=1617944025]
 layout_mode = 2
 theme_override_constants/separation = 0

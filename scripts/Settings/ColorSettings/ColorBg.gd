@@ -2,7 +2,7 @@ extends VBoxContainer
 
 #=============================================================================#
 @onready var color_picker: ColorPicker = $ColorPicker
-@onready var bg_visualizer: Panel = $"../../../../../../Visualizer/Visualizer"
+@onready var bg_visualizer: Panel = $"../../../../../../../Visualizer/Visualizer"
 
 #=============================================================================#
 const DEFAULT_BG_COLOR := Color(0.12549, 0.12549, 0.12549, 1.0)  # #202020

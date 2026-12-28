@@ -2,7 +2,7 @@ extends VBoxContainer
 
 #=============================================================================#
 @onready var slider_rotation: HSlider = $HSlider
-@onready var visualizer: ColorRect = $"../../../../../../Visualizer/Visualizer/Visualizer"
+@onready var visualizer: ColorRect = $"../../../../../../../Visualizer/Visualizer/Visualizer"
 
 #=============================================================================#
 var _center: float

@@ -2,7 +2,7 @@ extends VBoxContainer
 
 #=============================================================================#
 @onready var check_button_mirrored: CheckButton = $CheckButton
-@onready var visualizer: ColorRect = $"../../../../../../Visualizer/Visualizer/Visualizer"
+@onready var visualizer: ColorRect = $"../../../../../../../Visualizer/Visualizer/Visualizer"
 
 #=============================================================================#
 func _ready() -> void:
