@@ -88,14 +88,15 @@ static func draw_circle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrumAn
 	var center: Vector2 = area / 2.0
 	var w: float = line_width
 	var r: float = min(corner_radius, w * 0.5)
+	var half_bars: int = max(int(bars / 2.0), 1)
 	if mirrored:
-		var half_bars: int = max(int(bars / 2.0), 1)
 		for i in half_bars:
-			var mag: float = _band_magnitude(spectrum, i, half_bars, frequency_shift, mirror_frequency_shift)
+			var mag: float = _band_magnitude(spectrum, i, bars, frequency_shift, mirror_frequency_shift)
 			var t: float = float(i) / float(max(half_bars - 1, 1))
 			var strength: float = lerp(low_strength, high_strength, t)
 			var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
 			var frac: float = (float(i) + 0.5) / float(half_bars)
+			# Правая половина: угол от -PI/2 до +PI/2 (сверху вниз)
 			var angle_right_local: float = -PI * 0.5 + frac * PI
 			var angle_left_local: float = PI - angle_right_local
 			var angle_right: float = angle_right_local + rotation_angle
@@ -187,11 +188,11 @@ static func draw_triangle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrum
 	var v2: Vector2 = Vector2(half * 0.866025, half * 0.5)
 	var verts: Array[Vector2] = [v0, v1, v2]
 	var side_len: float = (v1 - v0).length()
-	var total_len: float = side_len * 3.0
+	var per_side: int = max(int(bars / 3.0), 1)
 	if mirrored:
 		var half_bars: int = max(int(bars / 2.0), 1)
 		for i in half_bars:
-			var mag: float = _band_magnitude(spectrum, i, half_bars, frequency_shift, mirror_frequency_shift)
+			var mag: float = _band_magnitude(spectrum, i, bars, frequency_shift, mirror_frequency_shift)
 			var t: float = float(i) / float(max(half_bars - 1, 1))
 			var strength: float = lerp(low_strength, high_strength, t)
 			var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
@@ -214,23 +215,21 @@ static func draw_triangle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrum
 			_draw_ray(canvas, center, rot, p_r, n_r, bar_len, w, r, round_top_only, ray_color)
 			_draw_ray(canvas, center, rot, p_l, n_l, bar_len, w, r, round_top_only, ray_color)
 		return
-	for i in bars:
-		var mag: float = _band_magnitude(spectrum, i, bars, frequency_shift, mirror_frequency_shift)
-		var t: float = float(i) / float(max(bars - 1, 1))
-		var strength: float = lerp(low_strength, high_strength, t)
-		var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
-		var frac: float = (float(i) + 0.5) / float(bars)
-		var dist: float = frac * total_len
-		var side: int = int(dist / side_len) % 3
-		var local_dist: float = dist - side * side_len
-		var a: Vector2 = verts[side]
-		var b: Vector2 = verts[(side + 1) % 3]
-		var edge: Vector2 = b - a
-		var p: Vector2 = a + edge.normalized() * local_dist
-		var n: Vector2 = Vector2(-edge.y, edge.x).normalized()
-		if n.dot(p) < 0.0:
-			n = -n
-		_draw_ray(canvas, center, rot, p, n, bar_len, w, r, round_top_only, ray_color)
+	for side in 3:
+		for i in per_side:
+			var mag: float = _band_magnitude(spectrum, side * per_side + i, bars, frequency_shift, mirror_frequency_shift)
+			var t: float = float(i) / float(max(per_side - 1, 1))
+			var strength: float = lerp(low_strength, high_strength, t)
+			var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
+			var frac: float = (float(i) + 0.5) / float(per_side)
+			var a: Vector2 = verts[side]
+			var b: Vector2 = verts[(side + 1) % 3]
+			var edge: Vector2 = b - a
+			var p: Vector2 = a + edge.normalized() * (frac * edge.length())
+			var n: Vector2 = Vector2(-edge.y, edge.x).normalized()
+			if n.dot(p) < 0.0:
+				n = -n
+			_draw_ray(canvas, center, rot, p, n, bar_len, w, r, round_top_only, ray_color)
 
 #=============================================================================#
 static func _draw_ray(canvas: CanvasItem, center: Vector2, rot: Transform2D, p: Vector2, normal: Vector2, bar_len: float, w: float, r: float, round_top_only: bool, color: Color) -> void:
