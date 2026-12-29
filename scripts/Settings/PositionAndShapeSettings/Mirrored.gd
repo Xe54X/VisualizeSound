@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends HBoxContainer
 
 #=============================================================================#
 @onready var check_button_mirrored: CheckButton = $CheckButton

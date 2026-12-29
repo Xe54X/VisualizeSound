@@ -1,0 +1,16 @@
+[gd_resource type="Theme" format=3 uid="uid://cgk0wl21ikmy7"]
+
+[ext_resource type="FontFile" uid="uid://c86h8w5fcmpcd" path="res://fonts/Huninn-Regular.ttf" id="1_4puoh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hhopj"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+
+[resource]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/constants/line_spacing = 0
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 0
+Label/constants/shadow_outline_size = 0
+Label/fonts/font = ExtResource("1_4puoh")
+Label/styles/normal = SubResource("StyleBoxEmpty_hhopj")

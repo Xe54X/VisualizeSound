@@ -1,7 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://bxn6nbbx3lhr0"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_7ua6m"]
-color = Color(0, 0, 0, 0.50980395)
 grow_begin = 0.0
 grow_end = 0.0
 thickness = 2

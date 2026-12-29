@@ -1,4 +1,4 @@
-extends Panel
+extends VBoxContainer
 
 #=============================================================================#
 @onready var button_visualize: Button = $HBoxContainer/ScrollContainer/Buttons/Visualize

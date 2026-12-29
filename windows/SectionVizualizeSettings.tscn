@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://cjwd2joegxgl2"]
 
 [ext_resource type="Script" uid="uid://db5gntnsndskm" path="res://scripts/Settings/AudioSettings/AudioSettingsButtons.gd" id="1_ecoyw"]
-[ext_resource type="Theme" uid="uid://bfbblsxompah3" path="res://theme/Buttons/Close-OpenButtons.tres" id="2_sxx83"]
-[ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Line.tres" id="2_xi3ej"]
+[ext_resource type="Theme" uid="uid://bfbblsxompah3" path="res://theme/Buttons/SettingsMenuButton.tres" id="2_sxx83"]
+[ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Lines/Line.tres" id="2_xi3ej"]
 [ext_resource type="Script" uid="uid://b3n61y5051cgx" path="res://scripts/Settings/AudioSettings/SelectingAudioCapture.gd" id="3_sxx83"]
+[ext_resource type="Theme" uid="uid://cgk0wl21ikmy7" path="res://theme/Label/SettingsLabel.tres" id="3_vjusg"]
 [ext_resource type="Script" uid="uid://txhe36t81na3" path="res://scripts/Settings/AudioSettings/AudioSelect.gd" id="4_xarjk"]
-[ext_resource type="Theme" uid="uid://bxr2foexs8c3j" path="res://theme/Buttons/Settings.tres" id="4_xi3ej"]
+[ext_resource type="Theme" uid="uid://bxr2foexs8c3j" path="res://theme/Buttons/SettingsButtons.tres" id="4_xi3ej"]
 [ext_resource type="Script" uid="uid://c2g5utylcipeo" path="res://scripts/Settings/PositionAndShapeSettings/PositionAndShapeSettingsButtons.gd" id="5_vjusg"]
 [ext_resource type="Script" uid="uid://y7paidlr6qlu" path="res://scripts/Settings/PositionAndShapeSettings/VisualizerCoordinates.gd" id="6_5qba5"]
 [ext_resource type="Script" uid="uid://x4aavo8cxve0" path="res://scripts/Settings/PositionAndShapeSettings/VisualizerRotation.gd" id="7_nteha"]
@@ -26,6 +27,7 @@
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = 1541.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -34,10 +36,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 5
-
-[node name="Line" type="HSeparator" parent="VBoxContainer" unique_id=927840163]
-layout_mode = 2
-theme = ExtResource("2_xi3ej")
 
 [node name="AudioSettings" type="VBoxContainer" parent="VBoxContainer" unique_id=522018622]
 layout_mode = 2
@@ -67,6 +65,7 @@ text = "▼"
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
+theme = ExtResource("3_vjusg")
 text = "loc_sett_AudioSettings"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -76,7 +75,6 @@ layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
 [node name="AudioSettings" type="VBoxContainer" parent="VBoxContainer/AudioSettings" unique_id=952751374]
-visible = false
 layout_mode = 2
 
 [node name="SelectingAudioCapture" type="VBoxContainer" parent="VBoxContainer/AudioSettings/AudioSettings" unique_id=1804154965]
@@ -87,6 +85,7 @@ script = ExtResource("3_sxx83")
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_vertical = 1
+theme = ExtResource("3_vjusg")
 text = "loc_sett_as_SelectingAudioCapture"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -122,6 +121,7 @@ script = ExtResource("4_xarjk")
 [node name="Label" type="Label" parent="VBoxContainer/AudioSettings/AudioSettings/AudioSelect" unique_id=1578767393]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_as_sac_AudioSelect"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -166,6 +166,7 @@ text = "▼"
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
+theme = ExtResource("3_vjusg")
 text = "loc_sett_PositionAndShapeSettings"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -175,7 +176,6 @@ layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
 [node name="PositionAndShapeSettings" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings" unique_id=1487660540]
-visible = false
 layout_mode = 2
 
 [node name="VisualizerCoordinates" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=341505291]
@@ -190,18 +190,26 @@ alignment = 1
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=1645904475]
 layout_mode = 2
 size_flags_vertical = 1
+theme = ExtResource("3_vjusg")
 text = "loc_sett_pass_XCoordinate"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=2074928647]
-custom_minimum_size = Vector2(350, 32)
+[node name="Values" type="HBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate" unique_id=629968631]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate/Values" unique_id=238340437]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate/Values" unique_id=2074928647]
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 max_value = 2000.0
-step = 10.0
 value = 1000.0
 scrollable = false
 
@@ -213,18 +221,26 @@ alignment = 1
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=18113072]
 layout_mode = 2
 size_flags_vertical = 1
+theme = ExtResource("3_vjusg")
 text = "loc_sett_pass_YCoordinate"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=1763929164]
-custom_minimum_size = Vector2(350, 32)
+[node name="Values" type="HBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate" unique_id=68714740]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate/Values" unique_id=669010845]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate/Values" unique_id=1763929164]
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 max_value = 2000.0
-step = 10.0
 value = 1000.0
 scrollable = false
 
@@ -239,11 +255,20 @@ script = ExtResource("7_nteha")
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerRotation" unique_id=1719870435]
 layout_mode = 2
 size_flags_vertical = 1
+theme = ExtResource("3_vjusg")
 text = "loc_sett_pass_VisualizerRotation"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerRotation" unique_id=898284178]
-custom_minimum_size = Vector2(350, 32)
+[node name="Values" type="HBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerRotation" unique_id=615320831]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerRotation/Values" unique_id=1579011855]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerRotation/Values" unique_id=898284178]
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
@@ -264,6 +289,7 @@ script = ExtResource("8_ujcv4")
 
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSelect" unique_id=1934388378]
 layout_mode = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_pass_VisualizerSelect"
 
 [node name="Buttons" type="GridContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSelect" unique_id=230563797]
@@ -310,18 +336,26 @@ script = ExtResource("9_rytb6")
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSize" unique_id=2058036846]
 layout_mode = 2
 size_flags_vertical = 1
+theme = ExtResource("3_vjusg")
 text = "loc_sett_pass_VisualizerSize"
 vertical_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSize" unique_id=334185892]
-custom_minimum_size = Vector2(350, 32)
+[node name="Values" type="HBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSize" unique_id=157661052]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSize/Values" unique_id=872234027]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSize/Values" unique_id=334185892]
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 max_value = 500.0
-step = 10.0
 value = 250.0
 scrollable = false
 
@@ -335,17 +369,25 @@ script = ExtResource("10_gci42")
 
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/ShapeRadius" unique_id=1122580452]
 layout_mode = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_pass_ShapeRadius"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/ShapeRadius" unique_id=2058449893]
-custom_minimum_size = Vector2(350, 32)
+[node name="Values" type="HBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/ShapeRadius" unique_id=45180339]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/ShapeRadius/Values" unique_id=102635467]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/ShapeRadius/Values" unique_id=2058449893]
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 max_value = 500.0
-step = 10.0
 value = 150.0
 scrollable = false
 
@@ -353,17 +395,21 @@ scrollable = false
 layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
-[node name="Mirrored" type="VBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=978048997]
+[node name="Mirrored" type="HBoxContainer" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings" unique_id=1584052009]
 layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
 script = ExtResource("13_xarjk")
 
 [node name="Label" type="Label" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/Mirrored" unique_id=1570642835]
 layout_mode = 2
+size_flags_horizontal = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_pass_Mirrored"
 
 [node name="CheckButton" type="CheckButton" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/Mirrored" unique_id=119949315]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 2
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 
@@ -399,6 +445,7 @@ text = "▼"
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
+theme = ExtResource("3_vjusg")
 text = "loc_sett_RaySettingsButtons"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -408,7 +455,6 @@ layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
 [node name="RaySettings" type="VBoxContainer" parent="VBoxContainer/RaySettings" unique_id=709565804]
-visible = false
 layout_mode = 2
 
 [node name="RaysWidth" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings" unique_id=2108846057]
@@ -417,16 +463,24 @@ script = ExtResource("12_gimmm")
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RaysWidth" unique_id=1507429614]
 layout_mode = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_rsb_RaysWidth"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaysWidth" unique_id=1745655644]
-custom_minimum_size = Vector2(350, 32)
+[node name="Values" type="HBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RaysWidth" unique_id=1632523685]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/RaySettings/RaySettings/RaysWidth/Values" unique_id=652961438]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaysWidth/Values" unique_id=1745655644]
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
-step = 5.0
 value = 10.0
 scrollable = false
 
@@ -440,16 +494,24 @@ script = ExtResource("13_qllji")
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RaysNumber" unique_id=569372690]
 layout_mode = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_rsb_RaysNumber"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaysNumber" unique_id=547850380]
-custom_minimum_size = Vector2(350, 32)
+[node name="Values" type="HBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RaysNumber" unique_id=402976766]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/RaySettings/RaySettings/RaysNumber/Values" unique_id=136655659]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaysNumber/Values" unique_id=547850380]
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
-step = 5.0
 value = 50.0
 scrollable = false
 
@@ -466,10 +528,19 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/LowFrequencies" unique_id=2051742454]
 layout_mode = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_rsb_LowFrequencies"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/LowFrequencies" unique_id=1024642968]
-custom_minimum_size = Vector2(350, 32)
+[node name="Values" type="HBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/LowFrequencies" unique_id=388416342]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/LowFrequencies/Values" unique_id=259218277]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/LowFrequencies/Values" unique_id=1024642968]
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -483,10 +554,19 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/HighFrequencies" unique_id=1847868273]
 layout_mode = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_rsb_HighFrequencies"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/HighFrequencies" unique_id=1731544318]
-custom_minimum_size = Vector2(350, 32)
+[node name="Values" type="HBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/HighFrequencies" unique_id=1847317673]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/HighFrequencies/Values" unique_id=1046593592]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/HighFrequencies/Values" unique_id=1731544318]
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -517,7 +597,7 @@ layout_mode = 2
 text = "Позиция частот"
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/ShiftFrequencies/ShiftFrequencies" unique_id=1046099994]
-custom_minimum_size = Vector2(350, 32)
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -537,10 +617,19 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/Smoothing" unique_id=1277898063]
 layout_mode = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_rsb_Smoothing"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/Smoothing" unique_id=375171770]
-custom_minimum_size = Vector2(350, 32)
+[node name="Values" type="HBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/Smoothing" unique_id=1289421287]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/Smoothing/Values" unique_id=278266770]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/Smoothing/Values" unique_id=375171770]
+custom_minimum_size = Vector2(250, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0
@@ -548,16 +637,18 @@ theme = ExtResource("4_xi3ej")
 max_value = 5.0
 scrollable = false
 
-[node name="TipSmoothing" type="VBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing" unique_id=1539668541]
+[node name="TipSmoothing" type="HBoxContainer" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing" unique_id=1998382988]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/TipSmoothing" unique_id=135257174]
 layout_mode = 2
+size_flags_horizontal = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_rsb_TipSmoothing"
 
 [node name="CheckButton" type="CheckButton" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/TipSmoothing" unique_id=1476152969]
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 2
 focus_mode = 0
 theme = ExtResource("4_xi3ej")
 
@@ -593,6 +684,7 @@ text = "▼"
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 1
+theme = ExtResource("3_vjusg")
 text = "loc_sett_ColorSettingsButtons"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -602,7 +694,6 @@ layout_mode = 2
 theme = ExtResource("2_xi3ej")
 
 [node name="ColorSettings" type="VBoxContainer" parent="VBoxContainer/ColorSettings" unique_id=2094291562]
-visible = false
 layout_mode = 2
 
 [node name="ColorRay" type="VBoxContainer" parent="VBoxContainer/ColorSettings/ColorSettings" unique_id=365393203]
@@ -611,6 +702,7 @@ script = ExtResource("17_uwe7l")
 
 [node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorSettings/ColorRay" unique_id=1392895902]
 layout_mode = 2
+theme = ExtResource("3_vjusg")
 text = "loc_sett_csb_ColorRay"
 
 [node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorSettings/ColorRay" unique_id=907778459]
@@ -635,7 +727,7 @@ script = ExtResource("18_vgtpg")
 
 [node name="Label" type="Label" parent="VBoxContainer/ColorSettings/ColorSettings/ColorBg" unique_id=1794077482]
 layout_mode = 2
-theme = ExtResource("4_xi3ej")
+theme = ExtResource("3_vjusg")
 text = "loc_sett_csb_ColorBg"
 
 [node name="ColorPicker" type="ColorPicker" parent="VBoxContainer/ColorSettings/ColorSettings/ColorBg" unique_id=466327029]

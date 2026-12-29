@@ -1,0 +1,31 @@
+[gd_resource type="Theme" format=3 uid="uid://cesdfedufqny"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j1atn"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_468vg"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aintq"]
+bg_color = Color(0.15, 0.15, 0.15, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/constants/h_separation = 0
+Button/constants/outline_size = 5
+Button/font_sizes/font_size = 16
+Button/styles/disabled = SubResource("StyleBoxFlat_j1atn")
+Button/styles/focus = SubResource("StyleBoxFlat_468vg")
+Button/styles/hover = SubResource("StyleBoxFlat_aintq")
+Button/styles/normal = SubResource("StyleBoxFlat_j1atn")
+Button/styles/pressed = SubResource("StyleBoxFlat_j1atn")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dqiqntgwnnc4d"]
 
 [ext_resource type="Theme" uid="uid://b6lekwn7foelf" path="res://theme/Updates/UpdatesTitle.tres" id="1_y1mjm"]
-[ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Line.tres" id="1_ye1ry"]
+[ext_resource type="Theme" uid="uid://bxn6nbbx3lhr0" path="res://theme/Lines/Line.tres" id="1_ye1ry"]
 [ext_resource type="Theme" uid="uid://dyv75ppay0ale" path="res://theme/Updates/UpdatesText.tres" id="2_2gs5h"]
 
 [node name="SectionUpdates" type="ScrollContainer" unique_id=1904671883]

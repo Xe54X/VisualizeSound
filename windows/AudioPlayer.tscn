@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://gsqeyp6mcltv"]
+
+[ext_resource type="Theme" uid="uid://dthfyp6250unn" path="res://theme/Panel/AudioPlayer.tres" id="1_4l3a8"]
+[ext_resource type="Script" uid="uid://cqssgho5b3ueg" path="res://scripts/Visualizer/AudioPlayer.gd" id="1_iqt04"]
+[ext_resource type="Theme" uid="uid://bnw58a1foky1n" path="res://theme/Buttons/Audioplayer.tres" id="2_r4p08"]
+[ext_resource type="Texture2D" uid="uid://jlv1ncd8pgs6" path="res://sprites/Buttons/Play.png" id="3_4l3a8"]
+[ext_resource type="Texture2D" uid="uid://va5er74s3kuh" path="res://sprites/Buttons/Pause.png" id="4_kcfdd"]
+[ext_resource type="Texture2D" uid="uid://be0nvjtgkpdi0" path="res://sprites/Buttons/Stop.png" id="5_irio7"]
+[ext_resource type="Texture2D" uid="uid://nf30pbjnbhfc" path="res://sprites/Buttons/Mute.png" id="5_r4p08"]
+[ext_resource type="Texture2D" uid="uid://d1qvycvtubdfd" path="res://sprites/Buttons/Unmute.png" id="6_4l3a8"]
+
+[node name="AudioPlayer" type="Panel" unique_id=1253509826]
+custom_minimum_size = Vector2(0, 42)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("1_4l3a8")
+script = ExtResource("1_iqt04")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1469231704]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -82.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="PlayButtons" type="HBoxContainer" parent="HBoxContainer" unique_id=655351792]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Play" type="Button" parent="HBoxContainer/PlayButtons" unique_id=753902148]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+theme = ExtResource("2_r4p08")
+icon = ExtResource("3_4l3a8")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Pause" type="Button" parent="HBoxContainer/PlayButtons" unique_id=402210613]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+theme = ExtResource("2_r4p08")
+icon = ExtResource("4_kcfdd")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Stop" type="Button" parent="HBoxContainer/PlayButtons" unique_id=1617830964]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+theme = ExtResource("2_r4p08")
+icon = ExtResource("5_irio7")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Track" type="HBoxContainer" parent="HBoxContainer" unique_id=1402301310]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="AudioTime" type="Label" parent="HBoxContainer/Track" unique_id=1569036899]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("2_r4p08")
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Track" type="HSlider" parent="HBoxContainer/Track" unique_id=1163896521]
+custom_minimum_size = Vector2(500, 32)
+layout_mode = 2
+size_flags_vertical = 1
+focus_mode = 0
+theme = ExtResource("2_r4p08")
+value = 11.0
+scrollable = false
+ticks_position = 3
+
+[node name="AudioLength" type="Label" parent="HBoxContainer/Track" unique_id=1583843036]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("2_r4p08")
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeButtons" type="VBoxContainer" parent="HBoxContainer" unique_id=415691767]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = -10
+alignment = 2
+
+[node name="Panel" type="Panel" parent="HBoxContainer/VolumeButtons" unique_id=537166855]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_r4p08")
+
+[node name="VSlider" type="VSlider" parent="HBoxContainer/VolumeButtons/Panel" unique_id=670688507]
+custom_minimum_size = Vector2(32, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 19.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 1
+focus_mode = 0
+step = 10.0
+value = 100.0
+scrollable = false
+
+[node name="VolumeButtons" type="HBoxContainer" parent="HBoxContainer/VolumeButtons" unique_id=1512844640]
+layout_mode = 2
+alignment = 1
+
+[node name="Mute" type="Button" parent="HBoxContainer/VolumeButtons/VolumeButtons" unique_id=93162745]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme = ExtResource("2_r4p08")
+icon = ExtResource("5_r4p08")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Unmute" type="Button" parent="HBoxContainer/VolumeButtons/VolumeButtons" unique_id=612153520]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme = ExtResource("2_r4p08")
+icon = ExtResource("6_4l3a8")
+expand_icon = true
