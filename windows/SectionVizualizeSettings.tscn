@@ -201,6 +201,12 @@ alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate/Values" unique_id=238340437]
 layout_mode = 2
+placeholder_text = "0"
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/XCoordinate/Values" unique_id=2074928647]
 custom_minimum_size = Vector2(250, 32)
@@ -232,6 +238,12 @@ alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate/Values" unique_id=669010845]
 layout_mode = 2
+placeholder_text = "0"
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerCoordinates/YCoordinate/Values" unique_id=1763929164]
 custom_minimum_size = Vector2(250, 32)
@@ -266,6 +278,12 @@ alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerRotation/Values" unique_id=1579011855]
 layout_mode = 2
+placeholder_text = "0"
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerRotation/Values" unique_id=898284178]
 custom_minimum_size = Vector2(250, 32)
@@ -347,6 +365,12 @@ alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSize/Values" unique_id=872234027]
 layout_mode = 2
+placeholder_text = "0"
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/VisualizerSize/Values" unique_id=334185892]
 custom_minimum_size = Vector2(250, 32)
@@ -379,6 +403,12 @@ alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/ShapeRadius/Values" unique_id=102635467]
 layout_mode = 2
+placeholder_text = "150"
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/PositionAndShapeSettings/PositionAndShapeSettings/ShapeRadius/Values" unique_id=2058449893]
 custom_minimum_size = Vector2(250, 32)
@@ -473,6 +503,12 @@ alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/RaySettings/RaySettings/RaysWidth/Values" unique_id=652961438]
 layout_mode = 2
+placeholder_text = "10"
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaysWidth/Values" unique_id=1745655644]
 custom_minimum_size = Vector2(250, 32)
@@ -504,6 +540,12 @@ alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/RaySettings/RaySettings/RaysNumber/Values" unique_id=136655659]
 layout_mode = 2
+placeholder_text = "10"
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaysNumber/Values" unique_id=547850380]
 custom_minimum_size = Vector2(250, 32)
@@ -538,6 +580,12 @@ alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/LowFrequencies/Values" unique_id=259218277]
 layout_mode = 2
+placeholder_text = "5"
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/LowFrequencies/Values" unique_id=1024642968]
 custom_minimum_size = Vector2(250, 32)
@@ -564,6 +612,12 @@ alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/HighFrequencies/Values" unique_id=1046593592]
 layout_mode = 2
+placeholder_text = "5"
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RayStrength/HighFrequencies/Values" unique_id=1731544318]
 custom_minimum_size = Vector2(250, 32)
@@ -627,6 +681,12 @@ alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/Smoothing/Values" unique_id=278266770]
 layout_mode = 2
+placeholder_text = "0"
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+drag_and_drop_selection_enabled = false
+select_all_on_focus = true
 
 [node name="HSlider" type="HSlider" parent="VBoxContainer/RaySettings/RaySettings/RaySmoothing/Smoothing/Values" unique_id=375171770]
 custom_minimum_size = Vector2(250, 32)
@@ -718,7 +778,7 @@ presets_visible = false
 
 [node name="Line" type="HSeparator" parent="VBoxContainer/ColorSettings/ColorSettings" unique_id=1010872896]
 layout_mode = 2
-theme = ExtResource("4_xi3ej")
+theme = ExtResource("2_xi3ej")
 
 [node name="ColorBg" type="VBoxContainer" parent="VBoxContainer/ColorSettings/ColorSettings" unique_id=1013102859]
 layout_mode = 2

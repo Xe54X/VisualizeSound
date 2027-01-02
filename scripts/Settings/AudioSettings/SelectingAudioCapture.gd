@@ -6,6 +6,7 @@ extends VBoxContainer
 @onready var audio_select: VBoxContainer = $"../AudioSelect"
 @onready var wasapi_player: AudioStreamPlayer = $"../../../../../../../../Audio/WasapiCapturePlayer"
 @onready var audio_player: Panel = $"../../../../../../../Visualizer/AudioPlayer"
+@onready var line_audio_player: HSeparator = $"../../../../../../../Visualizer/Line"
 @onready var line: HSeparator = $"../Line"
 
 #=============================================================================#
@@ -30,6 +31,7 @@ func _apply_mode(mode: String) -> void:
 		audio_select.visible = false
 		line.visible = false
 		audio_player.visible = false
+		line_audio_player.visible = false
 		_stop_local_player()
 		AudioServer.set_bus_mute(0, true)
 		if wasapi_player and wasapi_player.has_method("start_capture"):
@@ -38,6 +40,7 @@ func _apply_mode(mode: String) -> void:
 		audio_select.visible = true
 		line.visible = true
 		audio_player.visible = true
+		line_audio_player.visible = true
 		AudioServer.set_bus_mute(0, false)
 		if wasapi_player and wasapi_player.has_method("stop_capture"):
 			wasapi_player.stop_capture()

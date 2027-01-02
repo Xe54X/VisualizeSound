@@ -248,7 +248,7 @@ theme = ExtResource("11_njtmi")
 theme_override_styles/focus = SubResource("StyleBoxFlat_b4wo4")
 text = "◀"
 
-[node name="HSeparator" type="HSeparator" parent="HBoxContainer/Visualizer" unique_id=151193429]
+[node name="Line" type="HSeparator" parent="HBoxContainer/Visualizer" unique_id=151193429]
 layout_mode = 2
 theme = ExtResource("5_s5x80")
 

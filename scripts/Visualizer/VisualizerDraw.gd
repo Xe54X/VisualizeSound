@@ -187,33 +187,26 @@ static func draw_triangle_mode(canvas: CanvasItem, spectrum: AudioEffectSpectrum
 	var v1: Vector2 = Vector2(-half * 0.866025, half * 0.5)
 	var v2: Vector2 = Vector2(half * 0.866025, half * 0.5)
 	var verts: Array[Vector2] = [v0, v1, v2]
-	var side_len: float = (v1 - v0).length()
 	var per_side: int = max(int(bars / 3.0), 1)
 	if mirrored:
-		var half_bars: int = max(int(bars / 2.0), 1)
-		for i in half_bars:
-			var mag: float = _band_magnitude(spectrum, i, bars, frequency_shift, mirror_frequency_shift)
-			var t: float = float(i) / float(max(half_bars - 1, 1))
-			var strength: float = lerp(low_strength, high_strength, t)
-			var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
-			var frac: float = (float(i) + 0.5) / float(half_bars)
-			var right_len: float = side_len + side_len * 0.5
-			var dist_r: float = frac * right_len
-			var p_r: Vector2
-			var n_r: Vector2
-			if dist_r < side_len:
-				p_r = v0 + (v2 - v0).normalized() * dist_r
-				n_r = (v2 - v0).orthogonal().normalized()
-				if n_r.dot(p_r) < 0.0:
-					n_r = -n_r
-			else:
-				var mid: Vector2 = (v1 + v2) * 0.5
-				p_r = v2 + (mid - v2).normalized() * (dist_r - side_len)
-				n_r = Vector2(0, 1)
-			var p_l: Vector2 = Vector2(-p_r.x, p_r.y)
-			var n_l: Vector2 = Vector2(-n_r.x, n_r.y)
-			_draw_ray(canvas, center, rot, p_r, n_r, bar_len, w, r, round_top_only, ray_color)
-			_draw_ray(canvas, center, rot, p_l, n_l, bar_len, w, r, round_top_only, ray_color)
+		for side in 3:
+			for i in per_side:
+				var mag: float = _band_magnitude(spectrum, side * per_side + i, bars, frequency_shift, mirror_frequency_shift)
+				var t: float = float(i) / float(max(per_side - 1, 1))
+				var strength: float = lerp(low_strength, high_strength, t)
+				var bar_len: float = max(mag * 100.0 * strength, MIN_BAR_LEN)
+				var frac: float = (float(i) + 0.5) / float(per_side)
+				var a: Vector2 = verts[side]
+				var b: Vector2 = verts[(side + 1) % 3]
+				var edge: Vector2 = b - a
+				var p: Vector2 = a + edge.normalized() * (frac * edge.length())
+				var n: Vector2 = Vector2(-edge.y, edge.x).normalized()
+				if n.dot(p) < 0.0:
+					n = -n
+				_draw_ray(canvas, center, rot, p, n, bar_len, w, r, round_top_only, ray_color)
+				var p_m: Vector2 = Vector2(-p.x, p.y)
+				var n_m: Vector2 = Vector2(-n.x, n.y)
+				_draw_ray(canvas, center, rot, p_m, n_m, bar_len, w, r, round_top_only, ray_color)
 		return
 	for side in 3:
 		for i in per_side:
